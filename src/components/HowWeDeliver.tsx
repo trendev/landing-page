@@ -1,10 +1,11 @@
-import { ArrowRight, Check, Mail, Rocket, ShieldCheck } from "lucide-react";
+import { ArrowUpRight, Check, Mail, ShieldCheck } from "lucide-react";
 
 import {
   DELIVERY_CTA_LABEL,
   DELIVERY_ENQUIRY_EMAIL,
   adviceSafeguards,
   deliveryPrinciples,
+  projects,
   proofCases,
 } from "@/data/content";
 import { positioning } from "@/data/positioning";
@@ -14,7 +15,7 @@ import { positioning } from "@/data/positioning";
  * States the model as it is, senior leadership plus trusted repeat partners, with no
  * invented team size, partner names or outcome metrics.
  */
-export function HowWeDeliver({ onOpenProjects }: { onOpenProjects: () => void }) {
+export function HowWeDeliver() {
   return (
     <section id="how-we-deliver" className="py-12 sm:py-16 px-4 sm:px-6">
       <div className="max-w-6xl mx-auto">
@@ -44,28 +45,45 @@ export function HowWeDeliver({ onOpenProjects }: { onOpenProjects: () => void })
           ))}
         </div>
 
-        {/* The current projects follow the past assignments: one visible,
-            keyboard-reachable card opening the projects modal, where each
-            project links to its own site. */}
-        <button
-          type="button"
-          onClick={onOpenProjects}
-          className="group mt-6 sm:mt-8 w-full p-6 glass rounded-2xl flex flex-col sm:flex-row sm:items-center gap-4 text-left hover:border-accent/50 transition-colors"
-        >
-          <div className="w-12 h-12 bg-accent/10 border border-accent/20 rounded-xl flex items-center justify-center shrink-0">
-            <Rocket className="w-6 h-6 text-accent" />
-          </div>
-          <div className="flex-1">
-            <span className="block text-sm text-accent mb-1">{positioning.delivery.projectsEyebrow}</span>
-            <span className="block text-sm sm:text-base text-muted-foreground">
-              {positioning.delivery.projectsTeaser}
-            </span>
-          </div>
-          <span className="inline-flex items-center gap-2 text-sm sm:text-base text-accent whitespace-nowrap">
-            {positioning.delivery.projectsLink}
-            <ArrowRight className="w-4 h-4 transition-transform group-hover:translate-x-0.5" />
-          </span>
-        </button>
+        {/* Current projects sit right beside the past assignments, in the same
+            card language: outcomes a founder or investor reads at a glance,
+            never a technology list. Each card links to the project itself. */}
+        <h3 className="text-2xl sm:text-3xl text-center mt-12 sm:mt-16 mb-8">
+          {positioning.delivery.projectsTitle}
+        </h3>
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-6 sm:gap-8">
+          {projects
+            .filter((project) => !project.hidden)
+            .map((project) => (
+              <article
+                key={project.name}
+                className="p-6 sm:p-8 glass rounded-2xl flex flex-col"
+              >
+                <p className="text-sm text-accent mb-2">{project.eyebrow}</p>
+                <h4 className="text-xl sm:text-2xl mb-3">{project.name}</h4>
+                <p className="text-sm sm:text-base text-foreground mb-5">
+                  {project.summary}
+                </p>
+                <ul className="space-y-2 mb-6">
+                  {project.highlights.map((item) => (
+                    <li key={item} className="flex items-start gap-2 text-sm sm:text-base text-muted-foreground">
+                      <Check className="w-4 h-4 mt-1 text-accent shrink-0" />
+                      <span>{item}</span>
+                    </li>
+                  ))}
+                </ul>
+                <a
+                  href={project.url}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="mt-auto inline-flex items-center gap-2 text-sm sm:text-base text-accent hover:underline underline-offset-4 self-start"
+                >
+                  {project.linkLabel}
+                  <ArrowUpRight className="w-4 h-4" />
+                </a>
+              </article>
+            ))}
+        </div>
 
         <div className="text-center mt-12 sm:mt-16 mb-8">
           <h3 className="text-2xl sm:text-3xl mb-3">{positioning.delivery.modelTitle}</h3>

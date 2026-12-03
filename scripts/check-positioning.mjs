@@ -113,22 +113,26 @@ try {
     assert.ok(!landing.includes(unsupported), `Unverified claim: ${unsupported}`);
   }
   const captureRoutes = JSON.parse(readFileSync('scripts/figma-sync/routes.json', 'utf8'));
-  assert.ok(captureRoutes.find(r => r.slug === 'overlay-projects').before.includes('see our current projects'));
-  // Current projects (issue #67 follow-up): a visible card after the proof
-  // cases opens the modal; each visible project links to its own site.
+  assert.ok(!captureRoutes.some(r => r.slug === 'overlay-projects'), 'The projects modal is gone; projects render inline');
+  // Current projects (issue #67 follow-up): rendered inline right after the
+  // proof cases, no modal, each linking to its own site, in buyer language.
   const { projects } = await server.ssrLoadModule('/src/data/content.ts');
-  const { ProjectsModal } = await server.ssrLoadModule('/src/components/modals/ProjectsModal.tsx');
   const delivery = landing.slice(landing.indexOf('id="how-we-deliver"'));
-  assert.ok(delivery.indexOf(positioning.delivery.projectsLink) > delivery.indexOf(proofCases.at(-1).context), 'The projects card follows the proof cases');
-  assert.match(delivery, /<button type="button"[^>]*>[\s\S]*?See our current projects/, 'The projects entry is a real button');
-  assert.deepEqual(projects.filter(p => !p.hidden).map(p => p.name), ['NFR Management Framework', 'Aurion']);
+  const visible = projects.filter(p => !p.hidden);
+  assert.deepEqual(visible.map(p => p.name), ['Aurion', 'NFR Management Framework']);
+  assert.ok(delivery.indexOf(positioning.delivery.projectsTitle) > delivery.indexOf(proofCases.at(-1).context), 'Projects follow the proof cases');
+  for (const p of projects) assert.equal(delivery.includes(`href="${p.url}"`), !p.hidden, `Inline link for ${p.name}`);
   const aurion = projects.find(p => p.name === 'Aurion');
   assert.equal(aurion.url, 'https://aurion.network');
-  assert.match(aurion.description, /under three months/, 'Aurion keeps the owner-sourced delivery figure');
-  assert.match(projects[0].description, /Agile and the V\u2011model/, 'Non-breaking hyphen keeps "V-model" on one line');
-  assert.match(projects[0].description, /AI/);
-  const projectsModal = renderToStaticMarkup(createElement(ProjectsModal, { onClose() {} }));
-  for (const p of projects) assert.equal(projectsModal.includes(`href="${p.url}"`), !p.hidden, `Modal link for ${p.name}`);
+  assert.match(aurion.eyebrow, /under three months/i, 'Aurion keeps the owner-sourced delivery figure');
+  const nfr = projects.find(p => p.name === 'NFR Management Framework');
+  assert.ok(nfr.highlights.some(h => /V\u2011model/.test(h) && /Agile/.test(h)), 'NFR: V-model and Agile, non-breaking hyphen');
+  assert.ok(nfr.highlights.some(h => /^AI/.test(h)), 'NFR: AI-assisted');
+  for (const p of visible) {
+    const copy = [p.eyebrow, p.summary, ...p.highlights].join(' ');
+    assert.ok(!/OAuth|OpenID|OIDC|REST|API\b|Rust|React|multi-tenant|Kubernetes/i.test(copy), `Technology jargon in ${p.name}: write for founders and investors`);
+    assert.ok(p.highlights.length <= 3 && p.summary.length <= 120, `${p.name} must stay short`);
+  }
   console.log('Positioning smoke checks passed: hero, audiences, anchors, four offers, advisory, delivery, written contact, booking and capture selector.');
 } finally {
   await server.close();

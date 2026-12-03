@@ -54,7 +54,7 @@ content scripts; deploy.yml runs it before the build. No linter is configured.
   `src/app/staticRoutes.ts` lists them — **keep its static part in sync with
   `matchRoute`** (service slugs and Terms dates are derived from the data).
 - `src/pages/` — one component per route: `LandingPage` (owns the
-  landing-only modal state: DetailModal, ProjectsModal), `AdvisoryPage` (the
+  landing-only modal state: DetailModal), `AdvisoryPage` (the
   offers page: 4 cards + `ComparisonTable`), `ServicePage`
   (data-driven by slug), `TermsPage` (versioned), `LegalPage`, `PrivacyPage`,
   `WelcomePage` (post-purchase onboarding, issue #18), `FaqPage` (the
@@ -104,7 +104,7 @@ content scripts; deploy.yml runs it before the build. No linter is configured.
   in `Offers` (the other three offer cards there carry no price); see the
   commercial guardrails below.
 - `src/components/modals/` — `Modal` is the shared backdrop wrapper;
-  `DetailModal` / `ConsultationModal` / `ProjectsModal` build on it.
+  `DetailModal` / `ConsultationModal` build on it.
 - `src/components/icons/GithubIcon.tsx` / `MediumIcon.tsx` — inline brand marks
   (lucide v1 dropped brand icons; do not re-add an icon dependency for them).
 - **All page copy lives under `src/data/`**, not in components:
@@ -216,16 +216,21 @@ content scripts; deploy.yml runs it before the build. No linter is configured.
   CSS variables in `src/styles/theme.css`. `tailwind.css` uses
   `source(none)` + an explicit `@source` glob, so new files under `src/` are
   picked up automatically.
-- The `projects` array feeds `ProjectsModal` ("Current projects"), opened by
-  the visible card right after the proof cases in `HowWeDeliver` (a real
-  `<button>`, not a subdued text link). Two are public: the NFR Management
-  Framework (presented as a delivery method between Agile and the V-model,
-  assisted by AI, matching its two Notion introduction pages) and Aurion
-  (`https://aurion.network`, a distribution network for auction houses and
-  collectors). Aurion's "designed and built in under three months" is the
-  owner's figure (2026-12-03): keep it sourced, never round it into a vaguer
-  speed claim. `hidden: true` entries (WIP: UnleakTrade, PoLN) stay filtered
-  out; keep the data, flip the flag to publish. Prose writes "V‑model" with a
+- The `projects` array renders **inline** in `HowWeDeliver`, under "What we
+  are building now", right after the proof cases and in the same card
+  language. There is no projects modal any more: it hid the work behind a
+  click. Each card is an eyebrow, the name, one short sentence, at most three
+  highlights and a link to the project. **Write for founders and investors,
+  not engineers**: outcomes and stakes (strategy, advanced security, speed of
+  delivery), never a technology list (no OAuth/OIDC, REST, Rust, React…);
+  `check-positioning.mjs` rejects that jargon and long copy. Two are public:
+  Aurion (`https://aurion.network`, a secure digital passport for each work
+  and a network of auction houses) and the NFR Management Framework (our
+  delivery method between Agile and the V-model, AI-assisted, matching its two
+  Notion introduction pages). Aurion's "under three months" is the owner's
+  figure (2026-12-03): keep it sourced, never round it into a vaguer speed
+  claim. `hidden: true` entries (WIP: UnleakTrade, PoLN) stay filtered out;
+  keep the data, flip the flag to publish. Prose writes "V‑model" with a
   non-breaking hyphen so it never wraps as "V-/model".
 
 ## Commercial & legal guardrails (epic #12)
@@ -281,7 +286,7 @@ content scripts; deploy.yml runs it before the build. No linter is configured.
   there). The written-contact link (issue #65) is a subdued text link
   underneath and must not be promoted to a third button. The hero no longer
   links `/advisory`; the nav, `#offers` and the closing `Cta` still do. The
-  current-projects modal opens from `HowWeDeliver` (see `projects` under Conventions).
+  current projects render inline in `HowWeDeliver` (see `projects` under Conventions).
 - **Two funnels, two buttons — never merge them.** Booking a consultation and
   subscribing are different intents:
   - "Book a free CTO consultation" / "Schedule Free Consultation"

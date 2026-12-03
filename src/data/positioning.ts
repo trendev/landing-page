@@ -34,15 +34,8 @@ export const positioning = {
     safeguardsTitle: "Useful advice, with freedom over who delivers",
     safeguardsDescription:
       "Advice must stand on its own. If we propose a follow-on delivery engagement, we disclose that commercial interest and agree it separately.",
-    /** The visible entry to the current-projects modal, after the proof cases. */
-    projectsEyebrow: "Current projects",
-    projectsTeaser:
-      "The NFR Management Framework, our delivery method between Agile and the V‑model, and Aurion, a platform built in under three months.",
-    projectsLink: "See our current projects",
-    projectsModalTitle: "Current projects",
-    projectsModalDescription:
-      "The method we bring to every delivery, and a platform we designed and built ourselves.",
-    projectsVisitLabel: "Visit project",
+    /** Heading of the current projects, shown right after the proof cases. */
+    projectsTitle: "What we are building now",
   },
   methodology: {
     title: "How we work",

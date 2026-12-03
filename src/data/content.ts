@@ -273,75 +273,52 @@ export const whyChoose: WhyChooseItem[] = [
 
 export const projects: Project[] = [
   {
-    name: "NFR Management Framework",
-    subtitle: "Our delivery method: Agile, V-model and AI",
-    url: "https://trendev.notion.site/Free-Tools-for-NFR-Management-Framework-1741ee3b16d780569b34f8f3203c2e2e",
-    tagline: "Why do Agile projects fail after they ship?",
-    // "V‑model" in prose uses a non-breaking hyphen so it never wraps as "V-/model".
-    description:
-      "A method between Agile and the V‑model: performance, security and reliability requirements are defined up front with the evidence that will validate them, then delivered and revisited sprint by sprint, with AI assisting the team throughout. Free guides, templates and assessments are open to every team.",
-    tags: [
-      "Agile",
-      "V-model",
-      "AI-assisted delivery",
-      "Non-Functional Requirements",
-      "Software Quality",
-      "Engineering Management",
-    ],
-  },
-  {
     name: "Aurion",
-    subtitle: "A distribution network for auction houses and collectors",
-    url: "https://aurion.network",
-    tagline: "How do you document a work of art and pass it on with confidence?",
+    eyebrow: "Platform launch · Under three months",
+    summary:
+      "A secure digital passport for each work of art, and a network of auction houses to pass it on.",
     // "Under three months" is the owner's figure (2026-12-03); the scope comes
     // from the Aurion project documentation. Keep both if you reword this.
-    description:
-      "A secure digital passport for each work and a network of auction houses to document and pass it on. A multi-tenant platform with a REST API that auction management software integrates as a module, designed and built in under three months.",
-    tags: [
-      "Platform delivery",
-      "Multi-tenant SaaS",
-      "REST API",
-      "Rust",
-      "React",
-      "OAuth 2 / OpenID Connect",
+    highlights: [
+      "Product strategy, architecture and delivery, led end to end",
+      "Advanced identity and access security",
+      "Plugs into the software auction houses already use",
     ],
+    url: "https://aurion.network",
+    linkLabel: "Visit aurion.network",
+  },
+  {
+    name: "NFR Management Framework",
+    eyebrow: "Our delivery method",
+    summary:
+      "Quality, security and reliability agreed before the build, not discovered after launch.",
+    // "V‑model" uses a non-breaking hyphen so it never wraps as "V-/model".
+    highlights: [
+      "The rigour of the V‑model, the pace of Agile",
+      "AI‑assisted at every step",
+      "Free guides and templates for your teams",
+    ],
+    url: "https://trendev.notion.site/Free-Tools-for-NFR-Management-Framework-1741ee3b16d780569b34f8f3203c2e2e",
+    linkLabel: "Explore the framework",
   },
   {
     name: "UnleakTrade",
-    subtitle: "Confidential OTC Trading on Solana",
+    eyebrow: "Confidential OTC trading on Solana",
+    summary:
+      "Execute large OTC trades on any Solana token using private RFQs, competitive pricing and guaranteed settlement.",
+    highlights: [],
     url: "https://unleak.trade",
-    tagline:
-      "How do you trade size on Solana without tipping the market?",
-    description:
-      "Execute large OTC trades on any Solana token using private RFQs, competitive pricing, and guaranteed settlement.",
-    tags: [
-      "Solana",
-      "Blockchain",
-      "ZK",
-      "DeFi",
-      "Liquidity",
-      "Institutional Trading",
-      "Crypto Markets",
-    ],
+    linkLabel: "Visit unleak.trade",
     hidden: true,
   },
   {
     name: "PoLN",
-    subtitle: "Decentralized Work Protocol",
+    eyebrow: "Decentralized work protocol",
+    summary:
+      "PoLN turns project execution into a decentralized protocol with on-chain commitment, accountability and dispute resolution.",
+    highlights: [],
     url: "https://poln.org",
-    tagline: "What if coordinating work didn’t require trust?",
-    description:
-      "PoLN turns project execution into a decentralized protocol with on-chain commitment, accountability, and dispute resolution.",
-    tags: [
-      "Web3",
-      "Blockchain",
-      "DAO",
-      "Protocol",
-      "Work Coordination",
-      "Decentralized Governance",
-      "Collaboration",
-    ],
+    linkLabel: "Visit poln.org",
     hidden: true,
   },
 ];
