@@ -28,6 +28,49 @@ export function HowWeDeliver() {
           </p>
         </div>
 
+        {/* Recent projects open the section: named, public work a visitor can
+            check right away, before the anonymised client cases below. One
+            card, one sub-block per project, kept compact: the page is long and
+            this must read at a glance. Each sub-block's heading states the
+            value TRENDev brings; the project name is the context line above. */}
+        <div className="glass rounded-2xl p-6 sm:p-8 mb-6 sm:mb-8">
+          <p className="text-sm text-accent mb-1">{positioning.delivery.projectsEyebrow}</p>
+          <h3 className="text-xl sm:text-2xl mb-6 sm:mb-8">{positioning.delivery.projectsTitle}</h3>
+          <div className="grid grid-cols-1 md:grid-cols-2 md:divide-x md:divide-white/10">
+            {projects
+              .filter((project) => !project.hidden)
+              .map((project) => (
+                <article
+                  key={project.name}
+                  className="flex flex-col pt-6 first:pt-0 border-t border-white/10 first:border-t-0 md:pt-0 md:border-t-0 md:px-8 md:first:pl-0 md:last:pr-0"
+                >
+                  <p className="text-xs sm:text-sm text-accent mb-2">
+                    {project.name} · {project.context}
+                  </p>
+                  <h4 className="text-lg sm:text-xl mb-2">{project.title}</h4>
+                  <p className="text-sm text-foreground mb-4">{project.summary}</p>
+                  <ul className="space-y-1.5 mb-5">
+                    {project.highlights.map((item) => (
+                      <li key={item} className="flex items-start gap-2 text-sm text-muted-foreground">
+                        <Check className="w-4 h-4 mt-0.5 text-accent shrink-0" />
+                        <span>{item}</span>
+                      </li>
+                    ))}
+                  </ul>
+                  <a
+                    href={project.url}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="mt-auto mb-6 md:mb-0 inline-flex items-center gap-2 text-sm text-accent hover:underline underline-offset-4 self-start"
+                  >
+                    {project.linkLabel}
+                    <ArrowUpRight className="w-4 h-4" />
+                  </a>
+                </article>
+              ))}
+          </div>
+        </div>
+
         <div className="grid grid-cols-1 md:grid-cols-3 gap-6 sm:gap-8">
           {proofCases.map((proof) => (
             <article key={proof.context} className="p-6 glass rounded-2xl">
@@ -43,49 +86,6 @@ export function HowWeDeliver() {
               </ul>
             </article>
           ))}
-        </div>
-
-        {/* Recent projects sit right beside the client assignments, in the
-            same card language. The heading of each card states the value
-            TRENDev brings; the project name is the context line above it.
-            Never a technology list. Each card links to the project itself. */}
-        <h3 className="text-2xl sm:text-3xl text-center mt-12 sm:mt-16 mb-8">
-          {positioning.delivery.projectsTitle}
-        </h3>
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-6 sm:gap-8">
-          {projects
-            .filter((project) => !project.hidden)
-            .map((project) => (
-              <article
-                key={project.name}
-                className="p-6 sm:p-8 glass rounded-2xl flex flex-col"
-              >
-                <p className="text-sm text-accent mb-2">
-                  {project.name} · {project.context}
-                </p>
-                <h4 className="text-xl sm:text-2xl mb-3">{project.title}</h4>
-                <p className="text-sm sm:text-base text-foreground mb-5">
-                  {project.summary}
-                </p>
-                <ul className="space-y-2 mb-6">
-                  {project.highlights.map((item) => (
-                    <li key={item} className="flex items-start gap-2 text-sm sm:text-base text-muted-foreground">
-                      <Check className="w-4 h-4 mt-1 text-accent shrink-0" />
-                      <span>{item}</span>
-                    </li>
-                  ))}
-                </ul>
-                <a
-                  href={project.url}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="mt-auto inline-flex items-center gap-2 text-sm sm:text-base text-accent hover:underline underline-offset-4 self-start"
-                >
-                  {project.linkLabel}
-                  <ArrowUpRight className="w-4 h-4" />
-                </a>
-              </article>
-            ))}
         </div>
 
         <div className="text-center mt-12 sm:mt-16 mb-8">

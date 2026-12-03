@@ -120,7 +120,7 @@ try {
   const delivery = landing.slice(landing.indexOf('id="how-we-deliver"'));
   const visible = projects.filter(p => !p.hidden);
   assert.deepEqual(visible.map(p => p.name), ['Aurion', 'NFR Management Framework']);
-  assert.ok(delivery.indexOf(positioning.delivery.projectsTitle) > delivery.indexOf(proofCases.at(-1).context), 'Projects follow the proof cases');
+  assert.ok(delivery.indexOf(positioning.delivery.projectsTitle) < delivery.indexOf(proofCases[0].context), 'Recent projects open the section, before the anonymised cases');
   for (const p of projects) assert.equal(delivery.includes(`href="${p.url}"`), !p.hidden, `Inline link for ${p.name}`);
   const aurion = projects.find(p => p.name === 'Aurion');
   assert.equal(aurion.url, 'https://aurion.network');

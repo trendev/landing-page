@@ -34,8 +34,12 @@ export const positioning = {
     safeguardsTitle: "Useful advice, with freedom over who delivers",
     safeguardsDescription:
       "Advice must stand on its own. If we propose a follow-on delivery engagement, we disclose that commercial interest and agree it separately.",
-    /** Heading of the recent projects, shown right after the client proof cases. */
-    projectsTitle: "Recent projects",
+    /**
+     * The recent-projects card that opens the section, before the anonymised
+     * client cases: named work the visitor can check for themselves.
+     */
+    projectsEyebrow: "Recent projects",
+    projectsTitle: "Named projects you can check for yourself",
   },
   methodology: {
     title: "How we work",

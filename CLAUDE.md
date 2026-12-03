@@ -220,10 +220,13 @@ content scripts; deploy.yml runs it before the build. No linter is configured.
   CSS variables in `src/styles/theme.css`. `tailwind.css` uses
   `source(none)` + an explicit `@source` glob, so new files under `src/` are
   picked up automatically.
-- The `projects` array renders **inline** in `HowWeDeliver`, under "Recent
-  projects" (neutral on purpose: not "our own" projects), right after the client proof cases and in the same
-  card language. There is no projects modal any more: it hid the work behind
-  a click. **Each card's heading (`title`) states the value TRENDev brings**,
+- The `projects` array renders **inline** at the **top** of `HowWeDeliver`,
+  before the anonymised proof cases: named work a visitor can check right
+  away. It is **one** card ("Recent projects" / "Named projects you can check
+  for yourself"; neutral on purpose, never "our own" projects) with one
+  compact sub-block per project, divided side by side from `md`. Keep it
+  synthetic: the page is long. There is no projects modal any more: it hid
+  the work behind a click. **Each sub-block's heading (`title`) states the value TRENDev brings**,
   readable on its own; the project name and `context` form the accent line
   above it; then one short sentence, at most three highlights and a link.
   **Write for investors, private equity, family offices and founders, not
