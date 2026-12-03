@@ -206,11 +206,11 @@ https://www.bing.com/webmasters (site `https://trendev.fr/`).
 | Step | State | Who |
 | --- | --- | --- |
 | Shared production checks | Reused from above, re-run 2026-12-03 on `57e4f9f`: unchanged | Repo |
-| Existing account / property lookup | Done 2026-12-03: the owner's Google account had no Search Console property, nothing to reuse or deduplicate | Owner |
-| Domain property verification | Done 2026-12-03 (DNS TXT at OVH) | Owner |
+| Existing account / property lookup | Done 2026-12-03: the TRENDev Workspace account had no Search Console property, nothing to reuse or deduplicate | Owner |
+| Domain property verification | Done 2026-12-03 under the TRENDev Workspace account (DNS TXT at OVH) | Owner |
 | Sitemap submission | Done 2026-12-03: Success, 11 discovered pages | Owner |
 | URL Inspection live tests | Done 2026-12-03 (table below) | Owner |
-| Indexing requests | Done 2026-12-03: 6 priority URLs | Owner |
+| Indexing requests | Done 2026-12-03: 6 priority URLs (see the history note) | Owner |
 | Manual actions, security issues | None detected, 2026-12-03 | Owner |
 | Page indexing, Performance, structured-data reports | "Processing data" on 2026-12-03; first read at the 7-day follow-up | Monitoring owner |
 | 7-day and 28-day follow-ups | Due 2026-12-10, 2026-12-31 | Monitoring owner |
@@ -220,9 +220,9 @@ https://www.bing.com/webmasters (site `https://trendev.fr/`).
 | Field | Value |
 | --- | --- |
 | Property | Domain property `sc-domain:trendev.fr`: every protocol and subdomain, so `http://`, `www.` and the apex all report into it |
-| Method | DNS TXT record at the apex of the `trendev.fr` zone (OVH): `google-site-verification=BUbpAo93-QeMObpTS8lkJ_D_ZkuRpkoGY9bMMHe1-mU` (OVH record id `5453547047`) |
+| Method | DNS TXT record at the apex of the `trendev.fr` zone (OVH): `google-site-verification=1oEvw-up0jwsdKrx5uMQBvyr3McCSOoY92X_yiRxE5I` (OVH record id `5453556090`) |
 | Added and verified on | 2026-12-03 (verified on the first attempt, once the record was on the OVH nameservers and on public resolvers) |
-| Users | 1 verified owner, no other users |
+| Users | 1 verified owner: the TRENDev Workspace account. No other users, no unused ownership tokens |
 | Accountable owner (role) | _to fill_ |
 | Other users with access (roles) | none yet |
 
@@ -232,11 +232,23 @@ recorded here so it can be restored byte for byte. Nothing in the repo
 verifies Google (no meta tag, no HTML file), so no deploy can break it; the
 only way to lose it is to delete that TXT record.
 
-**Open point for the owner:** the only owner is an individual Google account.
-To keep the property Trendev-controlled if that account becomes unavailable,
-add a second owner from a Trendev Workspace account (Settings, Users and
-permissions, Add user, permission Owner). A delegated owner needs no DNS
-change. Grant other maintainers Full or Restricted, not Owner.
+**Always use the TRENDev Workspace account** for this property, never a
+personal Google account. Further maintainers are added from that account
+(Settings, Users and permissions, Add user): Full or Restricted, Owner only
+for a second TRENDev account. A delegated owner needs no DNS change.
+
+**History (2026-12-03).** The property was first created by mistake under a
+personal Google account. It was cleaned up the same day: its TXT record was
+deleted at OVH, the property removed from that account, and its leftover
+token removed under "Unused ownership tokens". The property was then
+recreated and verified under the TRENDev Workspace account with the token
+above. Sitemap submissions and indexing requests belong to the site, not to
+an account, so the earlier ones carried over: the sitemap row kept its
+Success status (resubmitted from the Workspace account), and the daily
+indexing quota, counted per property, ran out after about ten requests. Four
+priority URLs were re-requested from the Workspace account; `/advisory` was
+already indexed by then, and `/services/fractional-cto` stays queued from its
+first request.
 
 Bing was verified on its own (XML file) before this property existed, so its
 "Import from Google Search Console" option was not used and is not needed.
@@ -252,7 +264,7 @@ URL Inspection, "Google index" view first, then "Test live URL":
 | URL | Google index before | Live test | Action |
 | --- | --- | --- | --- |
 | `/` | Indexed. Last crawl 2026-12-01 (Googlebot smartphone), crawl and indexing allowed, user-declared and Google-selected canonical both `https://trendev.fr/` | Available, can be indexed | Indexing requested (the crawl predates the #67 hero) |
-| `/advisory` | Unknown to Google | Available, can be indexed; Breadcrumbs: 1 valid item | Indexing requested |
+| `/advisory` | Unknown to Google; **indexed** about an hour after the first request | Available, can be indexed; Breadcrumbs: 1 valid item | Indexing requested |
 | `/services/cto-decision-review` | Discovered, currently not indexed (from the sitemap) | Available, can be indexed; Breadcrumbs: 1 valid item | Indexing requested |
 | `/services/cto-advisor` | Discovered, currently not indexed | Available, can be indexed; Breadcrumbs: 1 valid item | Indexing requested |
 | `/services/cto-advisor-plus` | Discovered, currently not indexed | Available, can be indexed; Breadcrumbs: 1 valid item | Indexing requested |
@@ -262,7 +274,7 @@ URL Inspection, "Google index" view first, then "Test live URL":
 | `/welcome` | Unknown to Google | Not available: "Excluded by 'noindex' tag"; crawl allowed, fetch successful | None (intended exclusion) |
 
 A live test proves the page can be fetched and indexed, not that it is
-indexed: only `/` was indexed on 2026-12-03.
+indexed: on the evening of 2026-12-03 only `/` and `/advisory` were.
 
 Observations:
 
@@ -293,7 +305,8 @@ Observations:
   parse error.
 - **New or changed priority page.** Deploy, then URL Inspection, "Test live
   URL", and "Request indexing" if it is one of the priority pages. Requesting
-  again does not move a URL up the queue.
+  again does not move a URL up the queue, and the daily quota is per property
+  (about ten requests), so keep requests for the pages that matter.
 - **Incident triage (Page indexing report).** Expected, not defects:
   `/welcome` and `/welcome/decision-review` as "Excluded by 'noindex' tag",
   `/terms/2026-11-10` as "Alternate page with proper canonical tag", unknown
@@ -308,7 +321,7 @@ Observations:
 
 | Check | Due | Result |
 | --- | --- | --- |
-| Baseline | 2026-12-03 | Property verified the same day. Indexed: `/` only (URL Inspection). Sitemap: 11 discovered. Page indexing report, clicks, impressions, CTR, average position, pages and queries: not yet available ("processing data") |
+| Baseline | 2026-12-03 | Property verified the same day. Indexed: `/` and `/advisory` (URL Inspection). Sitemap: 11 discovered. Page indexing report, clicks, impressions, CTR, average position, pages and queries: not yet available ("processing data") |
 | 7-day follow-up | 2026-12-10 | _to fill_: outcome of the 6 indexing requests, Page indexing counts, sitemap last read, the home page's sitemap discovery error, first Performance data |
 | 28-day follow-up | 2026-12-31 | _to fill_ |
 
