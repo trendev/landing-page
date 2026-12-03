@@ -132,6 +132,9 @@ try {
   assert.ok(aurion.highlights.some(h => /specifications/i.test(h)), 'Aurion: the speed is credited to fast, structured specifications');
   for (const p of visible) assert.ok(delivery.includes(`>${p.title}</h4>`), `${p.name}: the value statement is the card heading`);
   const nfr = projects.find(p => p.name === 'NFR Management Framework');
+  assert.equal(nfr.title, 'Getting complex projects and transformations back on track');
+  assert.equal(nfr.summary, 'We bring engineering teams and business leads together to agree on what needs fixing, who owns it and how to verify it works.');
+  assert.ok(delivery.includes(`>${nfr.summary}</p>`), 'NFR: render the approved summary');
   assert.ok(nfr.highlights.some(h => /V\u2011model/.test(h) && /Agile/.test(h)), 'NFR: V-model and Agile, non-breaking hyphen');
   assert.ok(nfr.highlights.some(h => /^AI/.test(h)), 'NFR: AI-assisted');
   assert.match(nfr.context, /improved, proven/, 'NFR: an improved, proven delivery method');
@@ -140,7 +143,8 @@ try {
   for (const p of visible) {
     const copy = [p.context, p.title, p.summary, ...p.highlights].join(' ');
     assert.ok(!/OAuth|OpenID|OIDC|REST|API\b|Rust|React|multi-tenant|Kubernetes/i.test(copy), `Technology jargon in ${p.name}: write for founders and investors`);
-    assert.ok(p.highlights.length <= 3 && p.summary.length <= 120 && p.title.length <= 70, `${p.name} must stay short`);
+    assert.ok(p.highlights.length <= 3 && p.title.length <= 70, `${p.name} must stay short`);
+    if (p !== nfr) assert.ok(p.summary.length <= 120, `${p.name} summary must stay short`);
   }
   // Owner rule (2026-12-03): the audience is investors, private equity,
   // family offices and founders. "MVP" reads as unserious to them: never in
