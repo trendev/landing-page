@@ -14,10 +14,11 @@ personal account names or email addresses.
 | --- | --- | --- |
 | Shared production checks | Done 2026-12-03, all pass (below) | Repo |
 | Bing account / existing site lookup | Done 2026-12-03: account had no site, nothing to deduplicate | Owner |
-| Site verification | Site added 2026-12-03, XML file committed; click Verify after deploy | Owner |
-| Sitemap submission | Pending verification | Owner |
-| URL Inspection, URL submission, Site Scan | Pending verification | Owner |
-| Baseline, 7-day and 28-day follow-ups | Pending verification | Monitoring owner |
+| Site verification | Done 2026-12-03 (XML file, deployed in `51ac594`) | Repo + owner |
+| Sitemap submission | Submitted 2026-12-03, processing | Owner |
+| URL submission | Done 2026-12-03: 6 priority URLs | Owner |
+| URL Inspection, Site Scan | Pending first Bing crawl | Owner |
+| Baseline, 7-day and 28-day follow-ups | Due 2026-12-03, 2026-12-10, 2026-12-31 | Monitoring owner |
 | IndexNow | Decided: not now (see end) | n/a |
 
 No search-engine verification existed anywhere on 2026-12-03: no
@@ -129,7 +130,7 @@ Record once done:
 | Site | `https://trendev.fr/` |
 | Method | XML file, `public/BingSiteAuth.xml` |
 | Added on | 2026-12-03 (added manually, not imported from Google Search Console) |
-| Verified on | _to fill, after the deploy_ |
+| Verified on | 2026-12-03, after deploy run `47113836862` served the file (200, byte-identical) |
 | Accountable owner (role) | _to fill_ |
 | Other users with access (roles) | _to fill_ |
 
@@ -139,6 +140,8 @@ Record once done:
    status, last read and discovered URL count; expect 11, matching the table
    above. A different count means the deployed sitemap changed: reconcile
    against `src/app/staticRoutes.ts` rather than resubmitting.
+   *2026-12-03:* submitted; status "Processing", 0 errors, 0 warnings, URLs
+   discovered not yet reported. Last read and count: _to fill_.
 2. **URL Inspection**, including the Live URL view, on every "yes" route in the
    table plus `/terms/2026-11-10` and `/welcome` (to confirm Bing sees the
    canonical and the `noindex`). Record fetch result, indexing details and
@@ -146,6 +149,9 @@ Record once done:
 3. **URL submission**, within the account's daily quota: `/`, `/advisory` and
    the four `/services/*` pages. Leave the rest to the sitemap. Never submit
    `/welcome*`, `/terms/2026-11-10`, the 404 or a preview.
+   *2026-12-03:* submitted `/`, `/advisory`, `/services/cto-decision-review`,
+   `/services/cto-advisor`, `/services/cto-advisor-plus` and
+   `/services/fractional-cto`; all accepted (6 of the 100-URL daily quota).
 4. **Site Scan**, bounded to the sitemap. Triage crawl errors, duplicate
    titles/descriptions, broken links and markup findings; open a focused issue
    for each actionable one and link it from #57.
@@ -179,9 +185,9 @@ Record once done:
 
 | Check | Due | Result |
 | --- | --- | --- |
-| Baseline | verification day | _to fill_ |
-| 7-day follow-up | verification + 7 days | _to fill_ |
-| 28-day follow-up | verification + 28 days | _to fill_ |
+| Baseline | 2026-12-03 | _to fill_ |
+| 7-day follow-up | 2026-12-10 | _to fill_ |
+| 28-day follow-up | 2026-12-31 | _to fill_ |
 
 Monitoring owner (role): _to fill_. Dashboard:
 https://www.bing.com/webmasters (site `https://trendev.fr/`).
