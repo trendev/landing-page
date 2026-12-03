@@ -13,8 +13,8 @@ personal account names or email addresses.
 | Step | State | Who |
 | --- | --- | --- |
 | Shared production checks | Done 2026-12-03, all pass (below) | Repo |
-| Bing account / existing site lookup | Pending | Owner |
-| Site verification | Pending: needs the Bing-issued token | Owner, then repo |
+| Bing account / existing site lookup | Done 2026-12-03: account had no site, nothing to deduplicate | Owner |
+| Site verification | Site added 2026-12-03, XML file committed; click Verify after deploy | Owner |
 | Sitemap submission | Pending verification | Owner |
 | URL Inspection, URL submission, Site Scan | Pending verification | Owner |
 | Baseline, 7-day and 28-day follow-ups | Pending verification | Monitoring owner |
@@ -100,9 +100,9 @@ removing it can unverify the site.
    "XML file". Download `BingSiteAuth.xml` without editing it.
 2. Commit it as `public/BingSiteAuth.xml`. Vite copies `public/` into `build/`
    unchanged, and `scripts/prerender.mjs` never touches it.
-3. Add a `check-seo.mjs` assertion that `build/BingSiteAuth.xml` exists and is
-   byte-identical to `public/BingSiteAuth.xml`, so the deploy fails before the
-   site can silently lose verification.
+3. `check-seo.mjs` asserts that `build/BingSiteAuth.xml` exists and is
+   byte-identical to `public/BingSiteAuth.xml` and still holds a Bing user id,
+   so the deploy fails before the site can silently lose verification.
 4. After the deploy, confirm `https://trendev.fr/BingSiteAuth.xml` returns 200
    with the same content, then click Verify.
 
@@ -127,8 +127,9 @@ Record once done:
 | Field | Value |
 | --- | --- |
 | Site | `https://trendev.fr/` |
-| Method | _to fill_ |
-| Verified on | _to fill_ |
+| Method | XML file, `public/BingSiteAuth.xml` |
+| Added on | 2026-12-03 (added manually, not imported from Google Search Console) |
+| Verified on | _to fill, after the deploy_ |
 | Accountable owner (role) | _to fill_ |
 | Other users with access (roles) | _to fill_ |
 

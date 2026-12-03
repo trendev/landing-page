@@ -106,6 +106,14 @@ const notFound = read('404.html');
 assert.match(attr(notFound, 'meta name="robots"', 'content'), /noindex/);
 assert.ok(!notFound.includes('rel="canonical"'), '404.html must not declare a canonical');
 
+// Bing Webmaster Tools ownership (issue #57, docs/search-engine-onboarding.md).
+// Bing re-checks this file: if a deploy drops or alters it, the site silently
+// unverifies, so it must reach the build byte for byte.
+const bingAuth = readFileSync('public/BingSiteAuth.xml');
+assert.ok(existsSync(join(BUILD, 'BingSiteAuth.xml')), 'Missing /BingSiteAuth.xml (Bing verification)');
+assert.ok(readFileSync(join(BUILD, 'BingSiteAuth.xml')).equals(bingAuth), 'BingSiteAuth.xml changed in the build');
+assert.match(bingAuth.toString(), /<user>[0-9A-F]{32}<\/user>/, 'BingSiteAuth.xml is not the Bing-issued file');
+
 const home = read('index.html');
 for (const asset of ['og-image.jpg', 'favicon.png', 'logo.svg', 'icon-192.png', 'apple-touch-icon.png']) {
   assert.ok(existsSync(join(BUILD, asset)), `Missing /${asset}`);
