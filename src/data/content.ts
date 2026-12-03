@@ -274,19 +274,37 @@ export const whyChoose: WhyChooseItem[] = [
 export const projects: Project[] = [
   {
     name: "NFR Management Framework",
-    subtitle: "Agile & DevOps Toolkit",
+    subtitle: "Our delivery method: Agile, V-model and AI",
     url: "https://trendev.notion.site/Free-Tools-for-NFR-Management-Framework-1741ee3b16d780569b34f8f3203c2e2e",
     tagline: "Why do Agile projects fail after they ship?",
+    // "V‑model" in prose uses a non-breaking hyphen so it never wraps as "V-/model".
     description:
-      "Free, practical tools to define, track, and enforce performance, security, and reliability as first-class product requirements.",
+      "A method between Agile and the V‑model: performance, security and reliability requirements are defined up front with the evidence that will validate them, then delivered and revisited sprint by sprint, with AI assisting the team throughout. Free guides, templates and assessments are open to every team.",
     tags: [
       "Agile",
-      "DevOps",
+      "V-model",
+      "AI-assisted delivery",
       "Non-Functional Requirements",
       "Software Quality",
       "Engineering Management",
-      "Optimization",
-      "Delivery",
+    ],
+  },
+  {
+    name: "Aurion",
+    subtitle: "A distribution network for auction houses and collectors",
+    url: "https://aurion.network",
+    tagline: "How do you document a work of art and pass it on with confidence?",
+    // "Under three months" is the owner's figure (2026-12-03); the scope comes
+    // from the Aurion project documentation. Keep both if you reword this.
+    description:
+      "A secure digital passport for each work and a network of auction houses to document and pass it on. A multi-tenant platform with a REST API that auction management software integrates as a module, designed and built in under three months.",
+    tags: [
+      "Platform delivery",
+      "Multi-tenant SaaS",
+      "REST API",
+      "Rust",
+      "React",
+      "OAuth 2 / OpenID Connect",
     ],
   },
   {

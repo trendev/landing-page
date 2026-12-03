@@ -113,7 +113,22 @@ try {
     assert.ok(!landing.includes(unsupported), `Unverified claim: ${unsupported}`);
   }
   const captureRoutes = JSON.parse(readFileSync('scripts/figma-sync/routes.json', 'utf8'));
-  assert.ok(captureRoutes.find(r => r.slug === 'overlay-projects').before.includes('explore our engineering resources'));
+  assert.ok(captureRoutes.find(r => r.slug === 'overlay-projects').before.includes('see our current projects'));
+  // Current projects (issue #67 follow-up): a visible card after the proof
+  // cases opens the modal; each visible project links to its own site.
+  const { projects } = await server.ssrLoadModule('/src/data/content.ts');
+  const { ProjectsModal } = await server.ssrLoadModule('/src/components/modals/ProjectsModal.tsx');
+  const delivery = landing.slice(landing.indexOf('id="how-we-deliver"'));
+  assert.ok(delivery.indexOf(positioning.delivery.projectsLink) > delivery.indexOf(proofCases.at(-1).context), 'The projects card follows the proof cases');
+  assert.match(delivery, /<button type="button"[^>]*>[\s\S]*?See our current projects/, 'The projects entry is a real button');
+  assert.deepEqual(projects.filter(p => !p.hidden).map(p => p.name), ['NFR Management Framework', 'Aurion']);
+  const aurion = projects.find(p => p.name === 'Aurion');
+  assert.equal(aurion.url, 'https://aurion.network');
+  assert.match(aurion.description, /under three months/, 'Aurion keeps the owner-sourced delivery figure');
+  assert.match(projects[0].description, /Agile and the V\u2011model/, 'Non-breaking hyphen keeps "V-model" on one line');
+  assert.match(projects[0].description, /AI/);
+  const projectsModal = renderToStaticMarkup(createElement(ProjectsModal, { onClose() {} }));
+  for (const p of projects) assert.equal(projectsModal.includes(`href="${p.url}"`), !p.hidden, `Modal link for ${p.name}`);
   console.log('Positioning smoke checks passed: hero, audiences, anchors, four offers, advisory, delivery, written contact, booking and capture selector.');
 } finally {
   await server.close();

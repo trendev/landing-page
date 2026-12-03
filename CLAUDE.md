@@ -216,8 +216,17 @@ content scripts; deploy.yml runs it before the build. No linter is configured.
   CSS variables in `src/styles/theme.css`. `tailwind.css` uses
   `source(none)` + an explicit `@source` glob, so new files under `src/` are
   picked up automatically.
-- The `projects` array has `hidden: true` entries (WIP: UnleakTrade, PoLN);
-  `ProjectsModal` filters them out. Keep the data, flip the flag to publish.
+- The `projects` array feeds `ProjectsModal` ("Current projects"), opened by
+  the visible card right after the proof cases in `HowWeDeliver` (a real
+  `<button>`, not a subdued text link). Two are public: the NFR Management
+  Framework (presented as a delivery method between Agile and the V-model,
+  assisted by AI, matching its two Notion introduction pages) and Aurion
+  (`https://aurion.network`, a distribution network for auction houses and
+  collectors). Aurion's "designed and built in under three months" is the
+  owner's figure (2026-12-03): keep it sourced, never round it into a vaguer
+  speed claim. `hidden: true` entries (WIP: UnleakTrade, PoLN) stay filtered
+  out; keep the data, flip the flag to publish. Prose writes "V‑model" with a
+  non-breaking hyphen so it never wraps as "V-/model".
 
 ## Commercial & legal guardrails (epic #12)
 
@@ -272,7 +281,7 @@ content scripts; deploy.yml runs it before the build. No linter is configured.
   there). The written-contact link (issue #65) is a subdued text link
   underneath and must not be promoted to a third button. The hero no longer
   links `/advisory`; the nav, `#offers` and the closing `Cta` still do. The
-  engineering-resources modal remains available from `HowWeDeliver`.
+  current-projects modal opens from `HowWeDeliver` (see `projects` under Conventions).
 - **Two funnels, two buttons — never merge them.** Booking a consultation and
   subscribing are different intents:
   - "Book a free CTO consultation" / "Schedule Free Consultation"

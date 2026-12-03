@@ -1,6 +1,7 @@
 import { ArrowRight, Rocket, X } from "lucide-react";
 
 import { projects } from "@/data/content";
+import { positioning } from "@/data/positioning";
 import { Modal } from "./Modal";
 
 interface ProjectsModalProps {
@@ -15,6 +16,7 @@ export function ProjectsModal({ onClose }: ProjectsModalProps) {
       <div className="bg-accent/10 border-b border-border px-6 sm:px-8 py-6 sm:py-8 text-foreground relative">
         <button
           onClick={onClose}
+          aria-label="Close"
           className="absolute top-4 right-4 p-2 hover:bg-white/10 rounded-lg transition-colors"
         >
           <X className="w-5 h-5" />
@@ -22,18 +24,19 @@ export function ProjectsModal({ onClose }: ProjectsModalProps) {
         <div className="w-12 h-12 bg-accent/20 rounded-xl flex items-center justify-center mb-4">
           <Rocket className="w-6 h-6 text-accent" />
         </div>
-        <h2 className="text-2xl sm:text-3xl mb-2 sm:mb-3">Our Recent Projects</h2>
+        <h2 className="text-2xl sm:text-3xl mb-2 sm:mb-3">
+          {positioning.delivery.projectsModalTitle}
+        </h2>
         <p className="text-sm sm:text-base opacity-90">
-          Explore our latest open-source initiatives and join us in shaping the
-          future of technology
+          {positioning.delivery.projectsModalDescription}
         </p>
       </div>
 
       <div className="px-6 sm:px-8 py-6 sm:py-8">
         <div className="space-y-6">
-          {visibleProjects.map((project, index) => (
+          {visibleProjects.map((project) => (
             <div
-              key={index}
+              key={project.name}
               className="group border border-border rounded-xl p-6 hover:border-accent hover:shadow-lg transition-[border-color,box-shadow,color] duration-300"
             >
               <div className="flex items-start justify-between gap-4 mb-3">
@@ -75,7 +78,7 @@ export function ProjectsModal({ onClose }: ProjectsModalProps) {
                 className="inline-flex items-center gap-2 text-sm text-accent hover:underline"
               >
                 <ArrowRight className="w-4 h-4" />
-                Visit Project
+                {positioning.delivery.projectsVisitLabel}
               </a>
             </div>
           ))}

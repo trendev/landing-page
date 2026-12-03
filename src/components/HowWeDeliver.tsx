@@ -1,4 +1,4 @@
-import { Check, Mail, ShieldCheck } from "lucide-react";
+import { ArrowRight, Check, Mail, Rocket, ShieldCheck } from "lucide-react";
 
 import {
   DELIVERY_CTA_LABEL,
@@ -43,6 +43,29 @@ export function HowWeDeliver({ onOpenProjects }: { onOpenProjects: () => void })
             </article>
           ))}
         </div>
+
+        {/* The current projects follow the past assignments: one visible,
+            keyboard-reachable card opening the projects modal, where each
+            project links to its own site. */}
+        <button
+          type="button"
+          onClick={onOpenProjects}
+          className="group mt-6 sm:mt-8 w-full p-6 glass rounded-2xl flex flex-col sm:flex-row sm:items-center gap-4 text-left hover:border-accent/50 transition-colors"
+        >
+          <div className="w-12 h-12 bg-accent/10 border border-accent/20 rounded-xl flex items-center justify-center shrink-0">
+            <Rocket className="w-6 h-6 text-accent" />
+          </div>
+          <div className="flex-1">
+            <span className="block text-sm text-accent mb-1">{positioning.delivery.projectsEyebrow}</span>
+            <span className="block text-sm sm:text-base text-muted-foreground">
+              {positioning.delivery.projectsTeaser}
+            </span>
+          </div>
+          <span className="inline-flex items-center gap-2 text-sm sm:text-base text-accent whitespace-nowrap">
+            {positioning.delivery.projectsLink}
+            <ArrowRight className="w-4 h-4 transition-transform group-hover:translate-x-0.5" />
+          </span>
+        </button>
 
         <div className="text-center mt-12 sm:mt-16 mb-8">
           <h3 className="text-2xl sm:text-3xl mb-3">{positioning.delivery.modelTitle}</h3>
@@ -99,11 +122,6 @@ export function HowWeDeliver({ onOpenProjects }: { onOpenProjects: () => void })
             <Mail className="w-4 h-4" />
             {DELIVERY_CTA_LABEL}
           </a>
-          <div className="mt-4">
-            <button onClick={onOpenProjects} className="text-sm text-muted-foreground hover:text-foreground underline underline-offset-4">
-              {positioning.delivery.resourcesLink}
-            </button>
-          </div>
         </div>
       </div>
     </section>
