@@ -1,14 +1,15 @@
-# Search engine onboarding: Bing Webmaster Tools
+# Search engine onboarding: Bing Webmaster Tools and Google Search Console
 
-Issue #57. Operational record and runbook for getting https://trendev.fr
-verified, crawled and monitored in Bing Webmaster Tools. Google Search Console
-is issue #56; the shared production checks below apply to both, so #56 can
-reuse them instead of repeating them.
+Operational record and runbook for getting https://trendev.fr verified,
+crawled and monitored in Bing Webmaster Tools (issue #57) and Google Search
+Console (issue #56). The shared production checks apply to both; each engine
+then has its own status, verification record, runbook and monitoring. Google
+is in [its own section](#google-search-console-issue-56) further down.
 
 This repo is public. Record roles, dates and outcomes here, never credentials,
 personal account names or email addresses.
 
-## Status
+## Bing status
 
 | Step | State | Who |
 | --- | --- | --- |
@@ -26,7 +27,8 @@ No search-engine verification existed anywhere on 2026-12-03: no
 `BingSiteAuth.xml`, and the `trendev.fr` TXT records (OVH DNS) hold only SPF.
 There is nothing to reuse or to deduplicate against on the site side; check the
 Bing account itself for an unverified `trendev.fr` entry before adding a new
-one.
+one. (Since then, Google's verification TXT record has joined SPF at the apex:
+see the Google section.)
 
 ## Shared production checks (2026-12-03)
 
@@ -34,6 +36,11 @@ Deployed commit: `e832c7c` (#66), deploy run `44176057801`, success. That run
 includes `node scripts/check-seo.mjs`, so the build-side checks (one H1, title
 uniqueness, canonical, parseable JSON-LD, sitemap contents) passed on exactly
 what is live.
+
+*Re-run for #56, 2026-12-03:* on `57e4f9f` (#67, deploy run `47170805165`,
+success), every route below returned the same status, canonical and robots
+directive, robots.txt and the sitemap (same 11 URLs) were unchanged, and no
+production URL sent an `X-Robots-Tag` header.
 
 - `https://trendev.fr/robots.txt`: 200, `text/plain`, `Allow: /` for every
   user agent, advertises `Sitemap: https://trendev.fr/sitemap.xml`. Nothing is
@@ -90,7 +97,7 @@ Vercel PR previews are not part of production: Vercel sends
 `X-Robots-Tag: noindex` on preview URLs, and `vercel.json` never builds
 `main`. Never submit a preview URL to Bing.
 
-## Verification
+## Bing verification
 
 Pick one method and keep it in place for as long as the site is in Bing;
 removing it can unverify the site.
@@ -159,7 +166,7 @@ Record once done:
    URL counts and crawl errors; write "not yet available" rather than leaving a
    field empty.
 
-## Runbook
+## Bing runbook
 
 - **Verification lost.** Check the chosen mechanism first:
   `curl -s https://trendev.fr/BingSiteAuth.xml` (file),
@@ -181,7 +188,7 @@ Record once done:
   Record "discovered, not yet indexed" as pending crawler processing, separate
   from configuration defects.
 
-## Monitoring
+## Bing monitoring
 
 | Check | Due | Result |
 | --- | --- | --- |
@@ -191,6 +198,122 @@ Record once done:
 
 Monitoring owner (role): _to fill_. Dashboard:
 https://www.bing.com/webmasters (site `https://trendev.fr/`).
+
+## Google Search Console (issue #56)
+
+### Google status
+
+| Step | State | Who |
+| --- | --- | --- |
+| Shared production checks | Reused from above, re-run 2026-12-03 on `57e4f9f`: unchanged | Repo |
+| Existing account / property lookup | Done 2026-12-03: the owner's Google account had no Search Console property, nothing to reuse or deduplicate | Owner |
+| Domain property verification | Done 2026-12-03 (DNS TXT at OVH) | Owner |
+| Sitemap submission | Done 2026-12-03: Success, 11 discovered pages | Owner |
+| URL Inspection live tests | Done 2026-12-03 (table below) | Owner |
+| Indexing requests | Done 2026-12-03: 6 priority URLs | Owner |
+| Manual actions, security issues | None detected, 2026-12-03 | Owner |
+| Page indexing, Performance, structured-data reports | "Processing data" on 2026-12-03; first read at the 7-day follow-up | Monitoring owner |
+| 7-day and 28-day follow-ups | Due 2026-12-10, 2026-12-31 | Monitoring owner |
+
+### Property record
+
+| Field | Value |
+| --- | --- |
+| Property | Domain property `sc-domain:trendev.fr`: every protocol and subdomain, so `http://`, `www.` and the apex all report into it |
+| Method | DNS TXT record at the apex of the `trendev.fr` zone (OVH): `google-site-verification=BUbpAo93-QeMObpTS8lkJ_D_ZkuRpkoGY9bMMHe1-mU` (OVH record id `5453547047`) |
+| Added and verified on | 2026-12-03 (verified on the first attempt, once the record was on the OVH nameservers and on public resolvers) |
+| Users | 1 verified owner, no other users |
+| Accountable owner (role) | _to fill_ |
+| Other users with access (roles) | none yet |
+
+The token is not a secret: anyone can read it with `dig`, and it proves
+control of the domain only for the Google account that was issued it. It is
+recorded here so it can be restored byte for byte. Nothing in the repo
+verifies Google (no meta tag, no HTML file), so no deploy can break it; the
+only way to lose it is to delete that TXT record.
+
+**Open point for the owner:** the only owner is an individual Google account.
+To keep the property Trendev-controlled if that account becomes unavailable,
+add a second owner from a Trendev Workspace account (Settings, Users and
+permissions, Add user, permission Owner). A delegated owner needs no DNS
+change. Grant other maintainers Full or Restricted, not Owner.
+
+Bing was verified on its own (XML file) before this property existed, so its
+"Import from Google Search Console" option was not used and is not needed.
+
+### Evidence (2026-12-03)
+
+Sitemap: `https://trendev.fr/sitemap.xml` submitted, status **Success**, last
+read 2026-12-03, **11 discovered pages**, matching the 11 sitemap URLs in the
+shared route table.
+
+URL Inspection, "Google index" view first, then "Test live URL":
+
+| URL | Google index before | Live test | Action |
+| --- | --- | --- | --- |
+| `/` | Indexed. Last crawl 2026-12-01 (Googlebot smartphone), crawl and indexing allowed, user-declared and Google-selected canonical both `https://trendev.fr/` | Available, can be indexed | Indexing requested (the crawl predates the #67 hero) |
+| `/advisory` | Unknown to Google | Available, can be indexed; Breadcrumbs: 1 valid item | Indexing requested |
+| `/services/cto-decision-review` | Discovered, currently not indexed (from the sitemap) | Available, can be indexed; Breadcrumbs: 1 valid item | Indexing requested |
+| `/services/cto-advisor` | Discovered, currently not indexed | Available, can be indexed; Breadcrumbs: 1 valid item | Indexing requested |
+| `/services/cto-advisor-plus` | Discovered, currently not indexed | Available, can be indexed; Breadcrumbs: 1 valid item | Indexing requested |
+| `/services/fractional-cto` | Unknown to Google | Available, can be indexed; Breadcrumbs: 1 valid item | Indexing requested |
+| `/faq` | Discovered, currently not indexed | Available, can be indexed; Breadcrumbs: 1 valid item. The tested HTML carries the FAQ's own description and canonical | None, left to the sitemap |
+| `/terms/2026-11-10` | Unknown to Google | Available; user-declared canonical `https://trendev.fr/terms` | None (intended duplicate) |
+| `/welcome` | Unknown to Google | Not available: "Excluded by 'noindex' tag"; crawl allowed, fetch successful | None (intended exclusion) |
+
+A live test proves the page can be fetched and indexed, not that it is
+indexed: only `/` was indexed on 2026-12-03.
+
+Observations:
+
+- The home page's Discovery block read "Sitemaps: Temporary processing error"
+  when inspected a few minutes after the sitemap was submitted. The Sitemaps
+  report itself read Success. Recheck at the 7-day follow-up; open a ticket
+  only if it persists.
+- No FAQ enhancement appears for `/faq`, only Breadcrumbs. Google limits FAQ
+  rich results to well-known, authoritative government and health sites, so
+  none is expected here. The `FAQPage` JSON-LD stays: it is valid and other
+  consumers read it.
+- Manual actions: no issues detected. Security issues: no issues detected.
+
+### Google runbook
+
+- **Verification lost.** `dig +short TXT trendev.fr` must list the
+  `google-site-verification=` value above. When editing other apex TXT
+  records at OVH (SPF lives there too), never replace or delete it. If it is
+  gone, recreate it with the exact value, refresh the zone, then re-verify in
+  Settings, Ownership verification.
+- **Access recovery.** A remaining owner adds or restores users in Settings,
+  Users and permissions. If every owner is lost, whoever controls the OVH zone
+  can verify a new Google account: it gets its own token, added as a second
+  TXT record beside the existing one. Never share a Google account password.
+- **Sitemap resubmission.** Same rule as Bing: `npm run build` regenerates the
+  sitemap on every deploy and Google re-reads it. Resubmit in the Sitemaps
+  report only after a URL is added, renamed or removed, or after a fetch or
+  parse error.
+- **New or changed priority page.** Deploy, then URL Inspection, "Test live
+  URL", and "Request indexing" if it is one of the priority pages. Requesting
+  again does not move a URL up the queue.
+- **Incident triage (Page indexing report).** Expected, not defects:
+  `/welcome` and `/welcome/decision-review` as "Excluded by 'noindex' tag",
+  `/terms/2026-11-10` as "Alternate page with proper canonical tag", unknown
+  paths as "Not found (404)", and pages sitting in "Discovered" or "Crawled,
+  currently not indexed" while Google processes them. Defects to reproduce
+  with `curl -sI` and the HTML head, as in the Bing runbook: a sitemap URL that
+  is "Blocked by robots.txt", "Soft 404", "Excluded by 'noindex' tag", or
+  "Duplicate, Google chose different canonical than user".
+- Never inspect or submit a Vercel preview URL.
+
+### Google monitoring
+
+| Check | Due | Result |
+| --- | --- | --- |
+| Baseline | 2026-12-03 | Property verified the same day. Indexed: `/` only (URL Inspection). Sitemap: 11 discovered. Page indexing report, clicks, impressions, CTR, average position, pages and queries: not yet available ("processing data") |
+| 7-day follow-up | 2026-12-10 | _to fill_: outcome of the 6 indexing requests, Page indexing counts, sitemap last read, the home page's sitemap discovery error, first Performance data |
+| 28-day follow-up | 2026-12-31 | _to fill_ |
+
+Monitoring owner (role): _to fill_. Dashboard:
+https://search.google.com/search-console?resource_id=sc-domain%3Atrendev.fr
 
 ## IndexNow: not now
 
