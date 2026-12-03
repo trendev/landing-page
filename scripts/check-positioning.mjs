@@ -121,6 +121,9 @@ try {
   const visible = projects.filter(p => !p.hidden);
   assert.deepEqual(visible.map(p => p.name), ['Aurion', 'NFR Management Framework']);
   assert.ok(delivery.indexOf(positioning.delivery.projectsTitle) < delivery.indexOf(proofCases[0].context), 'Recent projects open the section, before the anonymised cases');
+  assert.doesNotMatch(positioning.delivery.projectsTitle, /named projects|check for yourself|our own/i, 'The projects headline sells value, not a description of the list');
+  assert.match(positioning.delivery.projectsTitle, /speed/i, 'The projects headline names the speed the projects prove');
+  assert.ok(delivery.includes(`>${positioning.delivery.projectsDescription}</p>`), 'The projects headline is explained by one line under it');
   for (const p of projects) assert.equal(delivery.includes(`href="${p.url}"`), !p.hidden, `Inline link for ${p.name}`);
   const aurion = projects.find(p => p.name === 'Aurion');
   assert.equal(aurion.url, 'https://aurion.network');

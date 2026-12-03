@@ -36,10 +36,13 @@ export const positioning = {
       "Advice must stand on its own. If we propose a follow-on delivery engagement, we disclose that commercial interest and agree it separately.",
     /**
      * The recent-projects card that opens the section, before the anonymised
-     * client cases: named work the visitor can check for themselves.
+     * client cases. The headline sells the value the two projects prove
+     * (speed and rigour), the line under it says how, in buyer terms.
      */
     projectsEyebrow: "Recent projects",
-    projectsTitle: "Named projects you can check for yourself",
+    projectsTitle: "Speed and rigour, proven in the field.",
+    projectsDescription:
+      "A platform specified and built in under three months, and the method we use to put multi-team projects back on track.",
   },
   methodology: {
     title: "How we work",

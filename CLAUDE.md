@@ -222,9 +222,13 @@ content scripts; deploy.yml runs it before the build. No linter is configured.
   picked up automatically.
 - The `projects` array renders **inline** at the **top** of `HowWeDeliver`,
   before the anonymised proof cases: named work a visitor can check right
-  away. It is **one** card ("Recent projects" / "Named projects you can check
-  for yourself"; neutral on purpose, never "our own" projects) with one
-  compact sub-block per project, divided side by side from `md`. Keep it
+  away. It is **one** card: the eyebrow "Recent projects", then a headline
+  that **sells the value the projects prove**, at section-heading scale
+  ("Speed and rigour, proven in the field."), and one line saying how. Never
+  a headline that merely describes the list ("Named projects you can check
+  for yourself" was rejected as flat, 2026-12-03) and never "our own"
+  projects. Then one compact sub-block per project, divided side by side
+  from `md`. Keep it
   synthetic: the page is long. There is no projects modal any more: it hid
   the work behind a click. **Each sub-block's heading (`title`) states the value TRENDev brings**,
   readable on its own; the project name and `context` form the accent line

@@ -34,8 +34,11 @@ export function HowWeDeliver() {
             this must read at a glance. Each sub-block's heading states the
             value TRENDev brings; the project name is the context line above. */}
         <div className="glass rounded-2xl p-6 sm:p-8 mb-6 sm:mb-8">
-          <p className="text-sm text-accent mb-1">{positioning.delivery.projectsEyebrow}</p>
-          <h3 className="text-xl sm:text-2xl mb-6 sm:mb-8">{positioning.delivery.projectsTitle}</h3>
+          <p className="text-sm sm:text-base text-accent mb-2">{positioning.delivery.projectsEyebrow}</p>
+          <h3 className="text-3xl md:text-4xl leading-tight mb-3">{positioning.delivery.projectsTitle}</h3>
+          <p className="text-base sm:text-lg text-muted-foreground max-w-3xl mb-8 sm:mb-10">
+            {positioning.delivery.projectsDescription}
+          </p>
           <div className="grid grid-cols-1 md:grid-cols-2 md:divide-x md:divide-white/10">
             {projects
               .filter((project) => !project.hidden)
