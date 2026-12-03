@@ -317,6 +317,19 @@
     font-size: var(--font-size);
   }
 
+  /**
+  * Anchored sections (/#how-we-deliver, /#offers…) stop below the fixed
+  * Header instead of under it. 5rem clears the header at every breakpoint
+  * (~69px on mobile, ~77px from sm); the section's own top padding then gives
+  * the heading its breathing room. Applies to both the router's
+  * scrollIntoView and a native hash jump. Scoped to sections, not to every
+  * [id], so it does not stack with the scroll-mt-28 already on FAQ answers
+  * and #engagements.
+  */
+  section[id] {
+    scroll-margin-top: 5rem;
+  }
+
   h1 {
     font-size: var(--text-2xl);
     font-weight: var(--font-weight-medium);
