@@ -1,10 +1,11 @@
-import { Check, Mail, ShieldCheck } from "lucide-react";
+import { ArrowUpRight, Check, Mail, ShieldCheck } from "lucide-react";
 
 import {
   DELIVERY_CTA_LABEL,
   DELIVERY_ENQUIRY_EMAIL,
   adviceSafeguards,
   deliveryPrinciples,
+  projects,
   proofCases,
 } from "@/data/content";
 import { positioning } from "@/data/positioning";
@@ -14,7 +15,7 @@ import { positioning } from "@/data/positioning";
  * States the model as it is, senior leadership plus trusted repeat partners, with no
  * invented team size, partner names or outcome metrics.
  */
-export function HowWeDeliver({ onOpenProjects }: { onOpenProjects: () => void }) {
+export function HowWeDeliver() {
   return (
     <section id="how-we-deliver" className="py-12 sm:py-16 px-4 sm:px-6">
       <div className="max-w-6xl mx-auto">
@@ -25,6 +26,56 @@ export function HowWeDeliver({ onOpenProjects }: { onOpenProjects: () => void })
           <p className="text-lg sm:text-xl text-muted-foreground max-w-3xl mx-auto px-4">
             {positioning.delivery.description}
           </p>
+        </div>
+
+        {/* Recent projects open the section: named, public work a visitor can
+            check right away, before the anonymised client cases below. One
+            card, one sub-block per project, kept compact: the page is long and
+            this must read at a glance. Each sub-block's heading states the
+            value TRENDev brings; the project name is the context line above. */}
+        <div className="glass rounded-2xl p-6 sm:p-8 mb-6 sm:mb-8">
+          <p className="text-sm sm:text-base text-accent mb-2">{positioning.delivery.projectsEyebrow}</p>
+          <h3 className="text-3xl md:text-4xl leading-tight mb-3">{positioning.delivery.projectsTitle}</h3>
+          <p className="text-base sm:text-lg text-muted-foreground max-w-3xl mb-8 sm:mb-10">
+            {positioning.delivery.projectsDescription}
+          </p>
+          <div className="grid grid-cols-1 md:grid-cols-2 md:divide-x md:divide-white/10">
+            {projects
+              .filter((project) => !project.hidden)
+              .map((project) => (
+                <article
+                  key={project.name}
+                  className="flex flex-col pt-6 first:pt-0 border-t border-white/10 first:border-t-0 md:pt-0 md:border-t-0 md:px-8 md:first:pl-0 md:last:pr-0"
+                >
+                  {/* The name is checkable proof, so it reads as a name: larger
+                      and bolder than the body copy, one step under the value
+                      heading. The context stays a quiet label beside it. */}
+                  <p className="flex flex-wrap items-baseline gap-x-2 gap-y-0.5 mb-2">
+                    <span className="text-base sm:text-lg font-semibold text-accent">{project.name}</span>
+                    <span className="text-xs sm:text-sm text-muted-foreground">{project.context}</span>
+                  </p>
+                  <h4 className="text-lg sm:text-xl mb-2">{project.title}</h4>
+                  <p className="text-sm text-foreground mb-4">{project.summary}</p>
+                  <ul className="space-y-1.5 mb-5">
+                    {project.highlights.map((item) => (
+                      <li key={item} className="flex items-start gap-2 text-sm text-muted-foreground">
+                        <Check className="w-4 h-4 mt-0.5 text-accent shrink-0" />
+                        <span>{item}</span>
+                      </li>
+                    ))}
+                  </ul>
+                  <a
+                    href={project.url}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="mt-auto mb-6 md:mb-0 inline-flex items-center gap-2 text-sm text-accent hover:underline underline-offset-4 self-start"
+                  >
+                    {project.linkLabel}
+                    <ArrowUpRight className="w-4 h-4" />
+                  </a>
+                </article>
+              ))}
+          </div>
         </div>
 
         <div className="grid grid-cols-1 md:grid-cols-3 gap-6 sm:gap-8">
@@ -99,11 +150,6 @@ export function HowWeDeliver({ onOpenProjects }: { onOpenProjects: () => void })
             <Mail className="w-4 h-4" />
             {DELIVERY_CTA_LABEL}
           </a>
-          <div className="mt-4">
-            <button onClick={onOpenProjects} className="text-sm text-muted-foreground hover:text-foreground underline underline-offset-4">
-              {positioning.delivery.resourcesLink}
-            </button>
-          </div>
         </div>
       </div>
     </section>

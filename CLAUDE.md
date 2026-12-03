@@ -54,7 +54,7 @@ content scripts; deploy.yml runs it before the build. No linter is configured.
   `src/app/staticRoutes.ts` lists them — **keep its static part in sync with
   `matchRoute`** (service slugs and Terms dates are derived from the data).
 - `src/pages/` — one component per route: `LandingPage` (owns the
-  landing-only modal state: DetailModal, ProjectsModal), `AdvisoryPage` (the
+  landing-only modal state: DetailModal), `AdvisoryPage` (the
   offers page: 4 cards + `ComparisonTable`), `ServicePage`
   (data-driven by slug), `TermsPage` (versioned), `LegalPage`, `PrivacyPage`,
   `WelcomePage` (post-purchase onboarding, issue #18), `FaqPage` (the
@@ -104,7 +104,7 @@ content scripts; deploy.yml runs it before the build. No linter is configured.
   in `Offers` (the other three offer cards there carry no price); see the
   commercial guardrails below.
 - `src/components/modals/` — `Modal` is the shared backdrop wrapper;
-  `DetailModal` / `ConsultationModal` / `ProjectsModal` build on it.
+  `DetailModal` / `ConsultationModal` build on it.
 - `src/components/icons/GithubIcon.tsx` / `MediumIcon.tsx` — inline brand marks
   (lucide v1 dropped brand icons; do not re-add an icon dependency for them).
 - **All page copy lives under `src/data/`**, not in components:
@@ -128,6 +128,10 @@ content scripts; deploy.yml runs it before the build. No linter is configured.
     person the selling point in marketing, FAQ or onboarding copy. Keep
     required legal identification intact. Proof describes experience brought
     to engagements, not invented company history. No invented permanent team.
+    **Never mention "MVP"** (or "minimum viable product") in public copy:
+    the audience is investors, private equity, family offices and founders,
+    and to them it reads as unserious (owner, 2026-12-03). Describe a launch,
+    a platform or a first release instead. `check-positioning.mjs` enforces it.
   - `faq.ts` — the knowledge base (~44 entries across 5 topics) behind `/faq`
     and the landing teaser. **Single source of truth**: the teaser renders
     `featuredFaqs` (the `featured` flag) from this same array, so there is no
@@ -216,8 +220,40 @@ content scripts; deploy.yml runs it before the build. No linter is configured.
   CSS variables in `src/styles/theme.css`. `tailwind.css` uses
   `source(none)` + an explicit `@source` glob, so new files under `src/` are
   picked up automatically.
-- The `projects` array has `hidden: true` entries (WIP: UnleakTrade, PoLN);
-  `ProjectsModal` filters them out. Keep the data, flip the flag to publish.
+- The `projects` array renders **inline** at the **top** of `HowWeDeliver`,
+  before the anonymised proof cases: named work a visitor can check right
+  away. It is **one** card: the eyebrow "Recent projects", then a headline
+  that **sells the value the projects prove**, at section-heading scale
+  ("Speed and rigour, proven in the field."), and one line saying how. Never
+  a headline that merely describes the list ("Named projects you can check
+  for yourself" was rejected as flat, 2026-12-03) and never "our own"
+  projects. Then one compact sub-block per project, divided side by side
+  from `md`. Keep it
+  synthetic: the page is long. There is no projects modal any more: it hid
+  the work behind a click. **Each sub-block's heading (`title`) states the value TRENDev brings**,
+  readable on its own. Above it, the project name reads as a name (bold
+  accent, larger than the body copy, one step under the heading: it is
+  checkable proof, not a footnote) with `context` as a quiet muted label
+  beside it; then one short sentence, at most three highlights and a link.
+  **Write for investors, private equity, family offices and founders, not
+  engineers**: outcomes and stakes (strategy, advanced security, speed),
+  never a technology list (no OAuth/OIDC, REST, Rust, React…);
+  `check-positioning.mjs` rejects that jargon and long copy. Two are public:
+  Aurion (`https://aurion.network`, a platform for auction houses covering
+  any item auctioneers sell, from art to vehicles: never "the art market"
+  only), whose heading is "Specified, structured
+  and built in under three months": past tense on purpose, the speed is
+  credited to detailed specifications structured fast, and no "launch"
+  wording that reads as a future deadline. "Under three months" is the
+  owner's figure (2026-12-03). And the NFR Management Framework, "our
+  improved, proven delivery method", whose heading is that it puts entire
+  projects back on track across every team: TRENDev uses it to reframe whole
+  multi-team projects and transformations, not only before a launch. Between
+  Agile and the V-model, AI-assisted, matching its two Notion introduction
+  pages.
+  `hidden: true` entries (WIP: UnleakTrade, PoLN) stay filtered out; keep
+  the data, flip the flag to publish. Prose writes "V‑model" with a
+  non-breaking hyphen so it never wraps as "V-/model".
 
 ## Commercial & legal guardrails (epic #12)
 
@@ -262,12 +298,19 @@ content scripts; deploy.yml runs it before the build. No linter is configured.
   obvious affordance. `/services/*` points back at its parent `/advisory`;
   everything else points at `/`. `BackLink` is `print:hidden`, so it never
   reaches the Terms PDF.
-- **The Hero's commercial CTAs come first.** Two buttons (consultation +
-  advisory plans) carry the hero; the written-contact link (issue #65) and
-  "Explore selected engagements" are subdued text links
-  underneath and must not be promoted to a third button competing with
-  them. It points to the anonymised cases; the engineering-resources modal
-  remains available from `HowWeDeliver`.
+- **The Hero's two CTAs come first** (issue #67). It speaks to an investor
+  preparing a funding decision: the paragraph says TRENDev assesses whether a
+  launch or transformation plan is credible, then that a portfolio company can
+  engage it to build, lead the team or take over a migration. Two buttons
+  carry it, with **hero-scoped labels** in `positioning.hero`:
+  "Discuss an investment decision or a project" (the same free
+  introductory call; it names both audiences, since a founder or project
+  sponsor is not making an investment decision) and
+  "Explore our delivery work" (`/#how-we-deliver`, the hero's only link
+  there). The written-contact link (issue #65) is a subdued text link
+  underneath and must not be promoted to a third button. The hero no longer
+  links `/advisory`; the nav, `#offers` and the closing `Cta` still do. The
+  current projects render inline in `HowWeDeliver` (see `projects` under Conventions).
 - **Two funnels, two buttons — never merge them.** Booking a consultation and
   subscribing are different intents:
   - "Book a free CTO consultation" / "Schedule Free Consultation"
@@ -276,8 +319,8 @@ content scripts; deploy.yml runs it before the build. No linter is configured.
     it** — that was tried and it made the funnel ambiguous.
   - "See CTO advisory plans" (`SECONDARY_CTA_LABEL` → `ADVISORY_PATH`) is the
     separate, visually distinct CTA for a visitor who already knows what they
-    want. It lives in the Hero, the closing `Cta` section and the nav, and
-    lands on `/advisory`.
+    want. It lives in the closing `Cta` section and the nav (the Hero swapped
+    it for the delivery button in issue #67), and lands on `/advisory`.
 - **A third intent: delivery.** "Discuss a delivery project"
   (`DELIVERY_CTA_LABEL` → `DELIVERY_ENQUIRY_EMAIL`, a prefilled mailto) is for
   tailored implementation work. It is not a tier, has no price and must never

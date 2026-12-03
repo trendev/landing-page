@@ -11,7 +11,6 @@ import { Services } from "@/components/Services";
 import { Technologies } from "@/components/Technologies";
 import { WhyChoose } from "@/components/WhyChoose";
 import { DetailModal } from "@/components/modals/DetailModal";
-import { ProjectsModal } from "@/components/modals/ProjectsModal";
 import { useBodyScrollLock } from "@/hooks/useBodyScrollLock";
 import { useDocumentMeta } from "@/hooks/useDocumentMeta";
 import type { ServiceItem } from "@/types";
@@ -22,11 +21,10 @@ interface LandingPageProps {
 
 export function LandingPage({ onOpenConsultation }: LandingPageProps) {
   const [selectedItem, setSelectedItem] = useState<ServiceItem | null>(null);
-  const [showProjectsModal, setShowProjectsModal] = useState(false);
 
   // Restores the index.html defaults (title/description/canonical).
   useDocumentMeta();
-  useBodyScrollLock(Boolean(selectedItem) || showProjectsModal);
+  useBodyScrollLock(Boolean(selectedItem));
 
   return (
     <>
@@ -35,7 +33,7 @@ export function LandingPage({ onOpenConsultation }: LandingPageProps) {
       />
       <WhyChoose />
       <Offers onOpenConsultation={onOpenConsultation} />
-      <HowWeDeliver onOpenProjects={() => setShowProjectsModal(true)} />
+      <HowWeDeliver />
       <Methodology />
       <Expertise onSelectItem={setSelectedItem} />
       <Services onSelectItem={setSelectedItem} />
@@ -52,10 +50,6 @@ export function LandingPage({ onOpenConsultation }: LandingPageProps) {
             onOpenConsultation();
           }}
         />
-      )}
-
-      {showProjectsModal && (
-        <ProjectsModal onClose={() => setShowProjectsModal(false)} />
       )}
     </>
   );

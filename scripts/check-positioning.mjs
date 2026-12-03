@@ -69,6 +69,14 @@ try {
   assert.ok(contact.includes(CONTACT_ADDRESS), '#contact must show the address as a fallback');
   // The hero keeps exactly two buttons; the written contact stays a text link.
   assert.equal((hero.match(/class="[^"]*px-5 sm:px-6/g) || []).length, 2, 'Hero must keep exactly two CTA buttons');
+  // Investor hero (issue #67): the fund's decision first, then the work TRENDev
+  // can lead for a portfolio company, with hero-scoped CTA labels.
+  assert.equal(positioning.hero.description, 'Before you fund a product launch or a transformation, TRENDev assesses whether the budget, timetable and team can deliver the plan. When a portfolio company needs support, we can build and launch its application, lead its engineering team or take over a stalled platform migration.');
+  assert.ok(hero.includes(`>${positioning.hero.description}</p>`), 'Hero must render the investor paragraph');
+  assert.match(hero, /<button[^>]*>(?:<span[^>]*>)?Discuss an investment decision or a project/, 'Primary hero CTA opens the introductory call and speaks to investors and founders alike');
+  assert.equal((hero.match(/href="\/#how-we-deliver"/g) || []).length, 1, 'Hero must link #how-we-deliver exactly once');
+  assert.match(hero, /href="\/#how-we-deliver"[^>]*class="[^"]*px-5 sm:px-6[^"]*"[^>]*>(?:<svg[\s\S]*?<\/svg>)?Explore our delivery work<\/a>/, 'Secondary hero button leads to the delivery work');
+  assert.ok(landing.slice(hero.length).includes('href="/advisory"'), '/advisory must stay reachable elsewhere on the homepage');
   for (const price of ['1,500', '2,500', '6,000']) assert.ok(advisory.includes(price));
   assert.ok(advisory.includes('excluding applicable taxes'));
   assert.ok(advisory.includes('before starting an engagement'));
@@ -105,7 +113,44 @@ try {
     assert.ok(!landing.includes(unsupported), `Unverified claim: ${unsupported}`);
   }
   const captureRoutes = JSON.parse(readFileSync('scripts/figma-sync/routes.json', 'utf8'));
-  assert.ok(captureRoutes.find(r => r.slug === 'overlay-projects').before.includes('explore our engineering resources'));
+  assert.ok(!captureRoutes.some(r => r.slug === 'overlay-projects'), 'The projects modal is gone; projects render inline');
+  // Current projects (issue #67 follow-up): rendered inline right after the
+  // proof cases, no modal, each linking to its own site, in buyer language.
+  const { projects } = await server.ssrLoadModule('/src/data/content.ts');
+  const delivery = landing.slice(landing.indexOf('id="how-we-deliver"'));
+  const visible = projects.filter(p => !p.hidden);
+  assert.deepEqual(visible.map(p => p.name), ['Aurion', 'NFR Management Framework']);
+  assert.ok(delivery.indexOf(positioning.delivery.projectsTitle) < delivery.indexOf(proofCases[0].context), 'Recent projects open the section, before the anonymised cases');
+  assert.doesNotMatch(positioning.delivery.projectsTitle, /named projects|check for yourself|our own/i, 'The projects headline sells value, not a description of the list');
+  assert.match(positioning.delivery.projectsTitle, /speed/i, 'The projects headline names the speed the projects prove');
+  assert.ok(delivery.includes(`>${positioning.delivery.projectsDescription}</p>`), 'The projects headline is explained by one line under it');
+  for (const p of projects) assert.equal(delivery.includes(`href="${p.url}"`), !p.hidden, `Inline link for ${p.name}`);
+  const aurion = projects.find(p => p.name === 'Aurion');
+  assert.equal(aurion.url, 'https://aurion.network');
+  assert.match(aurion.title, /built in under three months/i, 'Aurion: the past-tense delivery figure leads the card');
+  assert.ok(!/launch\b/i.test(aurion.title + aurion.context), 'Aurion: no "launch" wording that reads as a future deadline');
+  assert.ok(aurion.highlights.some(h => /specifications/i.test(h)), 'Aurion: the speed is credited to fast, structured specifications');
+  for (const p of visible) assert.ok(delivery.includes(`>${p.title}</h4>`), `${p.name}: the value statement is the card heading`);
+  const nfr = projects.find(p => p.name === 'NFR Management Framework');
+  assert.ok(nfr.highlights.some(h => /V\u2011model/.test(h) && /Agile/.test(h)), 'NFR: V-model and Agile, non-breaking hyphen');
+  assert.ok(nfr.highlights.some(h => /^AI/.test(h)), 'NFR: AI-assisted');
+  assert.match(nfr.context, /improved, proven/, 'NFR: an improved, proven delivery method');
+  assert.ok(nfr.highlights.some(h => /reframe/.test(h)), 'NFR: used to reframe whole multi-team projects, not only before launch');
+  assert.ok(!/art market/i.test(aurion.context + aurion.summary) && /vehicles/.test(aurion.summary), 'Aurion covers any item auctioneers sell, not only art');
+  for (const p of visible) {
+    const copy = [p.context, p.title, p.summary, ...p.highlights].join(' ');
+    assert.ok(!/OAuth|OpenID|OIDC|REST|API\b|Rust|React|multi-tenant|Kubernetes/i.test(copy), `Technology jargon in ${p.name}: write for founders and investors`);
+    assert.ok(p.highlights.length <= 3 && p.summary.length <= 120 && p.title.length <= 70, `${p.name} must stay short`);
+  }
+  // Owner rule (2026-12-03): the audience is investors, private equity,
+  // family offices and founders. "MVP" reads as unserious to them: never in
+  // public copy, on any page.
+  for (const [name, html] of [['landing', landing], ['advisory', advisory], ['welcome', welcome]]) {
+    assert.ok(!/\bMVPs?\b|minimum viable/i.test(html), `No MVP wording on ${name}`);
+  }
+  for (const path of ['src/data/positioning.ts', 'src/data/content.ts', 'src/data/faq.ts', 'src/data/pricing.ts', 'src/data/siteMeta.ts', 'src/data/welcome.ts']) {
+    assert.ok(!/\bMVPs?\b|minimum viable/i.test(readFileSync(path, 'utf8')), `No MVP wording in ${path}`);
+  }
   console.log('Positioning smoke checks passed: hero, audiences, anchors, four offers, advisory, delivery, written contact, booking and capture selector.');
 } finally {
   await server.close();

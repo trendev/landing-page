@@ -17,13 +17,22 @@ export interface WhyChooseItem {
   description: string;
 }
 
+/**
+ * A current project, shown beside the proof cases in `HowWeDeliver`. Written
+ * for founders and investors: outcomes and stakes, never a technology list.
+ */
 export interface Project {
   name: string;
-  subtitle?: string;
+  /** What the project is, shown after the name in the accent line. */
+  context: string;
+  /** The card heading: the value TRENDev brings, readable on its own. */
+  title: string;
+  /** One short sentence: what the project is, or how the value is produced. */
+  summary: string;
+  /** Up to three short outcomes, without technology names. */
+  highlights: string[];
   url: string;
-  tagline: string;
-  description: string;
-  tags: string[];
+  linkLabel: string;
   hidden?: boolean;
 }
 

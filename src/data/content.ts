@@ -273,57 +273,62 @@ export const whyChoose: WhyChooseItem[] = [
 
 export const projects: Project[] = [
   {
-    name: "NFR Management Framework",
-    subtitle: "Agile & DevOps Toolkit",
-    url: "https://trendev.notion.site/Free-Tools-for-NFR-Management-Framework-1741ee3b16d780569b34f8f3203c2e2e",
-    tagline: "Why do Agile projects fail after they ship?",
-    description:
-      "Free, practical tools to define, track, and enforce performance, security, and reliability as first-class product requirements.",
-    tags: [
-      "Agile",
-      "DevOps",
-      "Non-Functional Requirements",
-      "Software Quality",
-      "Engineering Management",
-      "Optimization",
-      "Delivery",
+    name: "Aurion",
+    context: "Platform for auction houses",
+    // Past tense on purpose: the platform was built in under three months
+    // (owner's figure, 2026-12-03). The speed comes from detailed
+    // specifications defined and structured fast, which is the value shown.
+    title: "Specified, structured and built in under three months",
+    // Any item an auction house or auctioneer sells, not only art (Aurion
+    // project documentation: art, furniture, jewellery, weapons, vehicles).
+    summary:
+      "A secure digital passport for any item auctioneers sell, from art to vehicles, and a network to pass it on.",
+    highlights: [
+      "Detailed specifications, defined and structured before any code",
+      "Strategy, architecture and engineering leadership, with no hand‑offs",
+      "Advanced identity and access security, built in from day one",
     ],
+    url: "https://aurion.network",
+    linkLabel: "Visit aurion.network",
+  },
+  {
+    name: "NFR Management Framework",
+    context: "Our improved, proven delivery method",
+    // Used to reframe whole multi-team projects, not only before a launch
+    // (owner, 2026-12-03; documented: a three-squad transformation run with
+    // the framework in its sprints).
+    title: "Puts entire projects back on track, across every team",
+    summary:
+      "Shared quality criteria, agreed and verified, so every team delivers to the same standard.",
+    // "V‑model" uses a non-breaking hyphen so it never wraps as "V-/model".
+    highlights: [
+      "Used to reframe multi‑team projects and transformations",
+      "The rigour of the V‑model, the pace of Agile",
+      "AI‑assisted, so the rigour costs no speed",
+    ],
+    url: "https://trendev.notion.site/Free-Tools-for-NFR-Management-Framework-1741ee3b16d780569b34f8f3203c2e2e",
+    linkLabel: "Explore the framework",
   },
   {
     name: "UnleakTrade",
-    subtitle: "Confidential OTC Trading on Solana",
+    context: "Confidential OTC trading on Solana",
+    title: "Trade size on Solana without tipping the market",
+    summary:
+      "Execute large OTC trades on any Solana token using private RFQs, competitive pricing and guaranteed settlement.",
+    highlights: [],
     url: "https://unleak.trade",
-    tagline:
-      "How do you trade size on Solana without tipping the market?",
-    description:
-      "Execute large OTC trades on any Solana token using private RFQs, competitive pricing, and guaranteed settlement.",
-    tags: [
-      "Solana",
-      "Blockchain",
-      "ZK",
-      "DeFi",
-      "Liquidity",
-      "Institutional Trading",
-      "Crypto Markets",
-    ],
+    linkLabel: "Visit unleak.trade",
     hidden: true,
   },
   {
     name: "PoLN",
-    subtitle: "Decentralized Work Protocol",
+    context: "Decentralized work protocol",
+    title: "Coordinating work without requiring trust",
+    summary:
+      "PoLN turns project execution into a decentralized protocol with on-chain commitment, accountability and dispute resolution.",
+    highlights: [],
     url: "https://poln.org",
-    tagline: "What if coordinating work didn’t require trust?",
-    description:
-      "PoLN turns project execution into a decentralized protocol with on-chain commitment, accountability, and dispute resolution.",
-    tags: [
-      "Web3",
-      "Blockchain",
-      "DAO",
-      "Protocol",
-      "Work Coordination",
-      "Decentralized Governance",
-      "Collaboration",
-    ],
+    linkLabel: "Visit poln.org",
     hidden: true,
   },
 ];
