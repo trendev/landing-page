@@ -45,7 +45,7 @@ export function HowWeDeliver() {
           ))}
         </div>
 
-        {/* Our own projects sit right beside the client assignments, in the
+        {/* Recent projects sit right beside the client assignments, in the
             same card language. The heading of each card states the value
             TRENDev brings; the project name is the context line above it.
             Never a technology list. Each card links to the project itself. */}

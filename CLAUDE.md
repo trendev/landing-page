@@ -220,8 +220,8 @@ content scripts; deploy.yml runs it before the build. No linter is configured.
   CSS variables in `src/styles/theme.css`. `tailwind.css` uses
   `source(none)` + an explicit `@source` glob, so new files under `src/` are
   picked up automatically.
-- The `projects` array renders **inline** in `HowWeDeliver`, under "Proof
-  from our own projects", right after the client proof cases and in the same
+- The `projects` array renders **inline** in `HowWeDeliver`, under "Recent
+  projects" (neutral on purpose: not "our own" projects), right after the client proof cases and in the same
   card language. There is no projects modal any more: it hid the work behind
   a click. **Each card's heading (`title`) states the value TRENDev brings**,
   readable on its own; the project name and `context` form the accent line
