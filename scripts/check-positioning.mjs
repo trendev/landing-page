@@ -133,6 +133,15 @@ try {
     assert.ok(!/OAuth|OpenID|OIDC|REST|API\b|Rust|React|multi-tenant|Kubernetes/i.test(copy), `Technology jargon in ${p.name}: write for founders and investors`);
     assert.ok(p.highlights.length <= 3 && p.summary.length <= 120, `${p.name} must stay short`);
   }
+  // Owner rule (2026-12-03): the audience is investors, private equity,
+  // family offices and founders. "MVP" reads as unserious to them: never in
+  // public copy, on any page.
+  for (const [name, html] of [['landing', landing], ['advisory', advisory], ['welcome', welcome]]) {
+    assert.ok(!/\bMVPs?\b|minimum viable/i.test(html), `No MVP wording on ${name}`);
+  }
+  for (const path of ['src/data/positioning.ts', 'src/data/content.ts', 'src/data/faq.ts', 'src/data/pricing.ts', 'src/data/siteMeta.ts', 'src/data/welcome.ts']) {
+    assert.ok(!/\bMVPs?\b|minimum viable/i.test(readFileSync(path, 'utf8')), `No MVP wording in ${path}`);
+  }
   console.log('Positioning smoke checks passed: hero, audiences, anchors, four offers, advisory, delivery, written contact, booking and capture selector.');
 } finally {
   await server.close();

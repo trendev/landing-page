@@ -128,6 +128,10 @@ content scripts; deploy.yml runs it before the build. No linter is configured.
     person the selling point in marketing, FAQ or onboarding copy. Keep
     required legal identification intact. Proof describes experience brought
     to engagements, not invented company history. No invented permanent team.
+    **Never mention "MVP"** (or "minimum viable product") in public copy:
+    the audience is investors, private equity, family offices and founders,
+    and to them it reads as unserious (owner, 2026-12-03). Describe a launch,
+    a platform or a first release instead. `check-positioning.mjs` enforces it.
   - `faq.ts` — the knowledge base (~44 entries across 5 topics) behind `/faq`
     and the landing teaser. **Single source of truth**: the teaser renders
     `featuredFaqs` (the `featured` flag) from this same array, so there is no
