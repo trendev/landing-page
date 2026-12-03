@@ -45,9 +45,10 @@ export function HowWeDeliver() {
           ))}
         </div>
 
-        {/* Current projects sit right beside the past assignments, in the same
-            card language: outcomes a founder or investor reads at a glance,
-            never a technology list. Each card links to the project itself. */}
+        {/* Our own projects sit right beside the client assignments, in the
+            same card language. The heading of each card states the value
+            TRENDev brings; the project name is the context line above it.
+            Never a technology list. Each card links to the project itself. */}
         <h3 className="text-2xl sm:text-3xl text-center mt-12 sm:mt-16 mb-8">
           {positioning.delivery.projectsTitle}
         </h3>
@@ -59,8 +60,10 @@ export function HowWeDeliver() {
                 key={project.name}
                 className="p-6 sm:p-8 glass rounded-2xl flex flex-col"
               >
-                <p className="text-sm text-accent mb-2">{project.eyebrow}</p>
-                <h4 className="text-xl sm:text-2xl mb-3">{project.name}</h4>
+                <p className="text-sm text-accent mb-2">
+                  {project.name} · {project.context}
+                </p>
+                <h4 className="text-xl sm:text-2xl mb-3">{project.title}</h4>
                 <p className="text-sm sm:text-base text-foreground mb-5">
                   {project.summary}
                 </p>

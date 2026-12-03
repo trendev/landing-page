@@ -220,21 +220,25 @@ content scripts; deploy.yml runs it before the build. No linter is configured.
   CSS variables in `src/styles/theme.css`. `tailwind.css` uses
   `source(none)` + an explicit `@source` glob, so new files under `src/` are
   picked up automatically.
-- The `projects` array renders **inline** in `HowWeDeliver`, under "What we
-  are building now", right after the proof cases and in the same card
-  language. There is no projects modal any more: it hid the work behind a
-  click. Each card is an eyebrow, the name, one short sentence, at most three
-  highlights and a link to the project. **Write for founders and investors,
-  not engineers**: outcomes and stakes (strategy, advanced security, speed of
-  delivery), never a technology list (no OAuth/OIDC, REST, Rust, React…);
+- The `projects` array renders **inline** in `HowWeDeliver`, under "Proof
+  from our own projects", right after the client proof cases and in the same
+  card language. There is no projects modal any more: it hid the work behind
+  a click. **Each card's heading (`title`) states the value TRENDev brings**,
+  readable on its own; the project name and `context` form the accent line
+  above it; then one short sentence, at most three highlights and a link.
+  **Write for investors, private equity, family offices and founders, not
+  engineers**: outcomes and stakes (strategy, advanced security, speed),
+  never a technology list (no OAuth/OIDC, REST, Rust, React…);
   `check-positioning.mjs` rejects that jargon and long copy. Two are public:
-  Aurion (`https://aurion.network`, a secure digital passport for each work
-  and a network of auction houses) and the NFR Management Framework (our
-  delivery method between Agile and the V-model, AI-assisted, matching its two
-  Notion introduction pages). Aurion's "under three months" is the owner's
-  figure (2026-12-03): keep it sourced, never round it into a vaguer speed
-  claim. `hidden: true` entries (WIP: UnleakTrade, PoLN) stay filtered out;
-  keep the data, flip the flag to publish. Prose writes "V‑model" with a
+  Aurion (`https://aurion.network`), whose heading is "Specified, structured
+  and built in under three months": past tense on purpose, the speed is
+  credited to detailed specifications structured fast, and no "launch"
+  wording that reads as a future deadline. "Under three months" is the
+  owner's figure (2026-12-03). And the NFR Management Framework (security,
+  performance and reliability proven before launch; between Agile and the
+  V-model, AI-assisted, matching its two Notion introduction pages).
+  `hidden: true` entries (WIP: UnleakTrade, PoLN) stay filtered out; keep
+  the data, flip the flag to publish. Prose writes "V‑model" with a
   non-breaking hyphen so it never wraps as "V-/model".
 
 ## Commercial & legal guardrails (epic #12)

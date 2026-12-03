@@ -23,9 +23,11 @@ export interface WhyChooseItem {
  */
 export interface Project {
   name: string;
-  /** Accent line above the name: what it is, in the buyer's words. */
-  eyebrow: string;
-  /** One short sentence. */
+  /** What the project is, shown after the name in the accent line. */
+  context: string;
+  /** The card heading: the value TRENDev brings, readable on its own. */
+  title: string;
+  /** One short sentence: what the project is, or how the value is produced. */
   summary: string;
   /** Up to three short outcomes, without technology names. */
   highlights: string[];

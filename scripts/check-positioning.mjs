@@ -124,14 +124,17 @@ try {
   for (const p of projects) assert.equal(delivery.includes(`href="${p.url}"`), !p.hidden, `Inline link for ${p.name}`);
   const aurion = projects.find(p => p.name === 'Aurion');
   assert.equal(aurion.url, 'https://aurion.network');
-  assert.match(aurion.eyebrow, /under three months/i, 'Aurion keeps the owner-sourced delivery figure');
+  assert.match(aurion.title, /built in under three months/i, 'Aurion: the past-tense delivery figure leads the card');
+  assert.ok(!/launch\b/i.test(aurion.title + aurion.context), 'Aurion: no "launch" wording that reads as a future deadline');
+  assert.ok(aurion.highlights.some(h => /specifications/i.test(h)), 'Aurion: the speed is credited to fast, structured specifications');
+  for (const p of visible) assert.ok(delivery.includes(`>${p.title}</h4>`), `${p.name}: the value statement is the card heading`);
   const nfr = projects.find(p => p.name === 'NFR Management Framework');
   assert.ok(nfr.highlights.some(h => /V\u2011model/.test(h) && /Agile/.test(h)), 'NFR: V-model and Agile, non-breaking hyphen');
   assert.ok(nfr.highlights.some(h => /^AI/.test(h)), 'NFR: AI-assisted');
   for (const p of visible) {
-    const copy = [p.eyebrow, p.summary, ...p.highlights].join(' ');
+    const copy = [p.context, p.title, p.summary, ...p.highlights].join(' ');
     assert.ok(!/OAuth|OpenID|OIDC|REST|API\b|Rust|React|multi-tenant|Kubernetes/i.test(copy), `Technology jargon in ${p.name}: write for founders and investors`);
-    assert.ok(p.highlights.length <= 3 && p.summary.length <= 120, `${p.name} must stay short`);
+    assert.ok(p.highlights.length <= 3 && p.summary.length <= 120 && p.title.length <= 70, `${p.name} must stay short`);
   }
   // Owner rule (2026-12-03): the audience is investors, private equity,
   // family offices and founders. "MVP" reads as unserious to them: never in

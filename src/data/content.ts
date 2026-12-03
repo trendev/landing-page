@@ -274,36 +274,40 @@ export const whyChoose: WhyChooseItem[] = [
 export const projects: Project[] = [
   {
     name: "Aurion",
-    eyebrow: "Platform launch · Under three months",
+    context: "Platform for the art market",
+    // Past tense on purpose: the platform was built in under three months
+    // (owner's figure, 2026-12-03). The speed comes from detailed
+    // specifications defined and structured fast, which is the value shown.
+    title: "Specified, structured and built in under three months",
     summary:
       "A secure digital passport for each work of art, and a network of auction houses to pass it on.",
-    // "Under three months" is the owner's figure (2026-12-03); the scope comes
-    // from the Aurion project documentation. Keep both if you reword this.
     highlights: [
-      "Product strategy, architecture and delivery, led end to end",
-      "Advanced identity and access security",
-      "Plugs into the software auction houses already use",
+      "Detailed specifications, defined and structured before any code",
+      "Strategy, architecture and engineering leadership, with no hand‑offs",
+      "Advanced identity and access security, built in from day one",
     ],
     url: "https://aurion.network",
     linkLabel: "Visit aurion.network",
   },
   {
     name: "NFR Management Framework",
-    eyebrow: "Our delivery method",
+    context: "Our delivery method",
+    title: "Security, performance and reliability proven before launch",
     summary:
-      "Quality, security and reliability agreed before the build, not discovered after launch.",
+      "Every quality requirement comes with its proof criteria, then ships sprint by sprint.",
     // "V‑model" uses a non-breaking hyphen so it never wraps as "V-/model".
     highlights: [
+      "Risks caught before go‑live, not repaired after",
       "The rigour of the V‑model, the pace of Agile",
-      "AI‑assisted at every step",
-      "Free guides and templates for your teams",
+      "AI‑assisted, so the rigour costs no speed",
     ],
     url: "https://trendev.notion.site/Free-Tools-for-NFR-Management-Framework-1741ee3b16d780569b34f8f3203c2e2e",
     linkLabel: "Explore the framework",
   },
   {
     name: "UnleakTrade",
-    eyebrow: "Confidential OTC trading on Solana",
+    context: "Confidential OTC trading on Solana",
+    title: "Trade size on Solana without tipping the market",
     summary:
       "Execute large OTC trades on any Solana token using private RFQs, competitive pricing and guaranteed settlement.",
     highlights: [],
@@ -313,7 +317,8 @@ export const projects: Project[] = [
   },
   {
     name: "PoLN",
-    eyebrow: "Decentralized work protocol",
+    context: "Decentralized work protocol",
+    title: "Coordinating work without requiring trust",
     summary:
       "PoLN turns project execution into a decentralized protocol with on-chain commitment, accountability and dispute resolution.",
     highlights: [],
