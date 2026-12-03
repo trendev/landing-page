@@ -19,7 +19,8 @@ personal account names or email addresses.
 | Sitemap submission | Submitted 2026-12-03, processing | Owner |
 | URL submission | Done 2026-12-03: 6 priority URLs | Owner |
 | URL Inspection, Site Scan | Pending first Bing crawl | Owner |
-| Baseline, 7-day and 28-day follow-ups | Due 2026-12-03, 2026-12-10, 2026-12-31 | Monitoring owner |
+| Baseline | Done 2026-12-03 (Monitoring table) | Monitoring owner |
+| 7-day and 28-day follow-ups | Due 2026-12-10 (scheduled reminder), 2026-12-31 | Monitoring owner |
 | IndexNow | Decided: not now (see end) | n/a |
 
 No search-engine verification existed anywhere on 2026-12-03: no
@@ -138,8 +139,8 @@ Record once done:
 | Method | XML file, `public/BingSiteAuth.xml` |
 | Added on | 2026-12-03 (added manually, not imported from Google Search Console) |
 | Verified on | 2026-12-03, after deploy run `47113836862` served the file (200, byte-identical) |
-| Accountable owner (role) | _to fill_ |
-| Other users with access (roles) | _to fill_ |
+| Accountable owner (role) | TRENDev company director (owner of the business), signed in with the TRENDev Workspace account |
+| Other users with access (roles) | None added at onboarding (2026-12-03) |
 
 ## After verification
 
@@ -148,7 +149,8 @@ Record once done:
    above. A different count means the deployed sitemap changed: reconcile
    against `src/app/staticRoutes.ts` rather than resubmitting.
    *2026-12-03:* submitted; status "Processing", 0 errors, 0 warnings, URLs
-   discovered not yet reported. Last read and count: _to fill_.
+   discovered not yet reported. Last read and count: pending the first Bing
+   read, to record at the 7-day follow-up.
 2. **URL Inspection**, including the Live URL view, on every "yes" route in the
    table plus `/terms/2026-11-10` and `/welcome` (to confirm Bing sees the
    canonical and the `noindex`). Record fetch result, indexing details and
@@ -192,11 +194,14 @@ Record once done:
 
 | Check | Due | Result |
 | --- | --- | --- |
-| Baseline | 2026-12-03 | _to fill_ |
-| 7-day follow-up | 2026-12-10 | _to fill_ |
+| Baseline | 2026-12-03 | Site added and verified the same day. Sitemap Processing, URLs discovered not yet reported. Impressions, clicks, discovered and indexed URLs, crawl errors: not yet available (first Bing crawl pending) |
+| 7-day follow-up | 2026-12-10 | _to fill_ (reminder: scheduled task, see below) |
 | 28-day follow-up | 2026-12-31 | _to fill_ |
 
-Monitoring owner (role): _to fill_. Dashboard:
+Monitoring owner (role): TRENDev company director (owner of the business), signed in with the TRENDev Workspace account. Reminder: a one-off
+Claude Code scheduled task re-runs the production checks on 2026-12-10 at
+09:00 Paris time and posts them, with the dashboard checklist, as a comment on
+#57. Dashboard:
 https://www.bing.com/webmasters (site `https://trendev.fr/`).
 
 ## Google Search Console (issue #56)
@@ -223,8 +228,8 @@ https://www.bing.com/webmasters (site `https://trendev.fr/`).
 | Method | DNS TXT record at the apex of the `trendev.fr` zone (OVH): `google-site-verification=1oEvw-up0jwsdKrx5uMQBvyr3McCSOoY92X_yiRxE5I` (OVH record id `5453556090`) |
 | Added and verified on | 2026-12-03 (verified on the first attempt, once the record was on the OVH nameservers and on public resolvers) |
 | Users | 1 verified owner: the TRENDev Workspace account. No other users, no unused ownership tokens |
-| Accountable owner (role) | _to fill_ |
-| Other users with access (roles) | none yet |
+| Accountable owner (role) | TRENDev company director (owner of the business), signed in with the TRENDev Workspace account |
+| Other users with access (roles) | None |
 
 The token is not a secret: anyone can read it with `dig`, and it proves
 control of the domain only for the Google account that was issued it. It is
@@ -322,10 +327,24 @@ Observations:
 | Check | Due | Result |
 | --- | --- | --- |
 | Baseline | 2026-12-03 | Property verified the same day. Indexed: `/` and `/advisory` (URL Inspection). Sitemap: 11 discovered. Page indexing report, clicks, impressions, CTR, average position, pages and queries: not yet available ("processing data") |
-| 7-day follow-up | 2026-12-10 | _to fill_: outcome of the 6 indexing requests, Page indexing counts, sitemap last read, the home page's sitemap discovery error, first Performance data |
+| 7-day follow-up | 2026-12-10 | _to fill_ (reminder: scheduled task, see below): outcome of the 6 indexing requests, Page indexing counts, sitemap last read, the home page's sitemap discovery error, first Performance data |
 | 28-day follow-up | 2026-12-31 | _to fill_ |
 
-Monitoring owner (role): _to fill_. Dashboard:
+Monitoring owner (role): TRENDev company director (owner of the business), signed in with the TRENDev Workspace account.
+
+Reminders:
+
+- 2026-12-04: re-request indexing of `/services/fractional-cto` (the daily
+  quota was used up on 2026-12-03), from a local Claude Code session with
+  Chrome, only if the page is still not indexed. Calendar reminder on the
+  owner's TRENDev calendar.
+- 2026-12-10 and 2026-12-31, 09:00 Paris time: one-off Claude Code scheduled
+  tasks re-run the production checks and the DNS check, then post the results
+  and the Search Console checklist as a comment on #56. They cannot sign in
+  to Search Console: the dashboard numbers are still read by the owner, or by
+  a local Claude Code session with Chrome on request.
+
+Dashboard:
 https://search.google.com/search-console?resource_id=sc-domain%3Atrendev.fr
 
 ## IndexNow: not now
