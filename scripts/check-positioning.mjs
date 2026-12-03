@@ -131,6 +131,9 @@ try {
   const nfr = projects.find(p => p.name === 'NFR Management Framework');
   assert.ok(nfr.highlights.some(h => /V\u2011model/.test(h) && /Agile/.test(h)), 'NFR: V-model and Agile, non-breaking hyphen');
   assert.ok(nfr.highlights.some(h => /^AI/.test(h)), 'NFR: AI-assisted');
+  assert.match(nfr.context, /improved, proven/, 'NFR: an improved, proven delivery method');
+  assert.ok(nfr.highlights.some(h => /reframe/.test(h)), 'NFR: used to reframe whole multi-team projects, not only before launch');
+  assert.ok(!/art market/i.test(aurion.context + aurion.summary) && /vehicles/.test(aurion.summary), 'Aurion covers any item auctioneers sell, not only art');
   for (const p of visible) {
     const copy = [p.context, p.title, p.summary, ...p.highlights].join(' ');
     assert.ok(!/OAuth|OpenID|OIDC|REST|API\b|Rust|React|multi-tenant|Kubernetes/i.test(copy), `Technology jargon in ${p.name}: write for founders and investors`);

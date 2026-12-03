@@ -230,13 +230,18 @@ content scripts; deploy.yml runs it before the build. No linter is configured.
   engineers**: outcomes and stakes (strategy, advanced security, speed),
   never a technology list (no OAuth/OIDC, REST, Rust, React…);
   `check-positioning.mjs` rejects that jargon and long copy. Two are public:
-  Aurion (`https://aurion.network`), whose heading is "Specified, structured
+  Aurion (`https://aurion.network`, a platform for auction houses covering
+  any item auctioneers sell, from art to vehicles: never "the art market"
+  only), whose heading is "Specified, structured
   and built in under three months": past tense on purpose, the speed is
   credited to detailed specifications structured fast, and no "launch"
   wording that reads as a future deadline. "Under three months" is the
-  owner's figure (2026-12-03). And the NFR Management Framework (security,
-  performance and reliability proven before launch; between Agile and the
-  V-model, AI-assisted, matching its two Notion introduction pages).
+  owner's figure (2026-12-03). And the NFR Management Framework, "our
+  improved, proven delivery method", whose heading is that it puts entire
+  projects back on track across every team: TRENDev uses it to reframe whole
+  multi-team projects and transformations, not only before a launch. Between
+  Agile and the V-model, AI-assisted, matching its two Notion introduction
+  pages.
   `hidden: true` entries (WIP: UnleakTrade, PoLN) stay filtered out; keep
   the data, flip the flag to publish. Prose writes "V‑model" with a
   non-breaking hyphen so it never wraps as "V-/model".

@@ -274,13 +274,15 @@ export const whyChoose: WhyChooseItem[] = [
 export const projects: Project[] = [
   {
     name: "Aurion",
-    context: "Platform for the art market",
+    context: "Platform for auction houses",
     // Past tense on purpose: the platform was built in under three months
     // (owner's figure, 2026-12-03). The speed comes from detailed
     // specifications defined and structured fast, which is the value shown.
     title: "Specified, structured and built in under three months",
+    // Any item an auction house or auctioneer sells, not only art (Aurion
+    // project documentation: art, furniture, jewellery, weapons, vehicles).
     summary:
-      "A secure digital passport for each work of art, and a network of auction houses to pass it on.",
+      "A secure digital passport for any item auctioneers sell, from art to vehicles, and a network to pass it on.",
     highlights: [
       "Detailed specifications, defined and structured before any code",
       "Strategy, architecture and engineering leadership, with no hand‑offs",
@@ -291,13 +293,16 @@ export const projects: Project[] = [
   },
   {
     name: "NFR Management Framework",
-    context: "Our delivery method",
-    title: "Security, performance and reliability proven before launch",
+    context: "Our improved, proven delivery method",
+    // Used to reframe whole multi-team projects, not only before a launch
+    // (owner, 2026-12-03; documented: a three-squad transformation run with
+    // the framework in its sprints).
+    title: "Puts entire projects back on track, across every team",
     summary:
-      "Every quality requirement comes with its proof criteria, then ships sprint by sprint.",
+      "Shared quality criteria, agreed and verified, so every team delivers to the same standard.",
     // "V‑model" uses a non-breaking hyphen so it never wraps as "V-/model".
     highlights: [
-      "Risks caught before go‑live, not repaired after",
+      "Used to reframe multi‑team projects and transformations",
       "The rigour of the V‑model, the pace of Agile",
       "AI‑assisted, so the rigour costs no speed",
     ],
