@@ -231,8 +231,10 @@ content scripts; deploy.yml runs it before the build. No linter is configured.
   from `md`. Keep it
   synthetic: the page is long. There is no projects modal any more: it hid
   the work behind a click. **Each sub-block's heading (`title`) states the value TRENDev brings**,
-  readable on its own; the project name and `context` form the accent line
-  above it; then one short sentence, at most three highlights and a link.
+  readable on its own. Above it, the project name reads as a name (bold
+  accent, larger than the body copy, one step under the heading: it is
+  checkable proof, not a footnote) with `context` as a quiet muted label
+  beside it; then one short sentence, at most three highlights and a link.
   **Write for investors, private equity, family offices and founders, not
   engineers**: outcomes and stakes (strategy, advanced security, speed),
   never a technology list (no OAuth/OIDC, REST, Rust, React…);

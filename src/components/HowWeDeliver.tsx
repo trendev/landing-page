@@ -47,8 +47,12 @@ export function HowWeDeliver() {
                   key={project.name}
                   className="flex flex-col pt-6 first:pt-0 border-t border-white/10 first:border-t-0 md:pt-0 md:border-t-0 md:px-8 md:first:pl-0 md:last:pr-0"
                 >
-                  <p className="text-xs sm:text-sm text-accent mb-2">
-                    {project.name} · {project.context}
+                  {/* The name is checkable proof, so it reads as a name: larger
+                      and bolder than the body copy, one step under the value
+                      heading. The context stays a quiet label beside it. */}
+                  <p className="flex flex-wrap items-baseline gap-x-2 gap-y-0.5 mb-2">
+                    <span className="text-base sm:text-lg font-semibold text-accent">{project.name}</span>
+                    <span className="text-xs sm:text-sm text-muted-foreground">{project.context}</span>
                   </p>
                   <h4 className="text-lg sm:text-xl mb-2">{project.title}</h4>
                   <p className="text-sm text-foreground mb-4">{project.summary}</p>
