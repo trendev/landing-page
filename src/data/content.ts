@@ -297,9 +297,9 @@ export const projects: Project[] = [
     // Used to reframe whole multi-team projects, not only before a launch
     // (owner, 2026-12-03; documented: a three-squad transformation run with
     // the framework in its sprints).
-    title: "Puts entire projects back on track, across every team",
+    title: "Getting complex projects and transformations back on track",
     summary:
-      "Shared quality criteria, agreed and verified, so every team delivers to the same standard.",
+      "We bring engineering teams and business leads together to agree on what needs fixing, who owns it and how to verify it works.",
     // "V‑model" uses a non-breaking hyphen so it never wraps as "V-/model".
     highlights: [
       "Used to reframe multi‑team projects and transformations",
