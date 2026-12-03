@@ -301,7 +301,9 @@ content scripts; deploy.yml runs it before the build. No linter is configured.
   launch or transformation plan is credible, then that a portfolio company can
   engage it to build, lead the team or take over a migration. Two buttons
   carry it, with **hero-scoped labels** in `positioning.hero`:
-  "Discuss an investment decision" (the same free introductory call) and
+  "Discuss an investment decision or a project" (the same free
+  introductory call; it names both audiences, since a founder or project
+  sponsor is not making an investment decision) and
   "Explore our delivery work" (`/#how-we-deliver`, the hero's only link
   there). The written-contact link (issue #65) is a subdued text link
   underneath and must not be promoted to a third button. The hero no longer

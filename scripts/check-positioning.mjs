@@ -73,7 +73,7 @@ try {
   // can lead for a portfolio company, with hero-scoped CTA labels.
   assert.equal(positioning.hero.description, 'Before you fund a product launch or a transformation, TRENDev assesses whether the budget, timetable and team can deliver the plan. When a portfolio company needs support, we can build and launch its application, lead its engineering team or take over a stalled platform migration.');
   assert.ok(hero.includes(`>${positioning.hero.description}</p>`), 'Hero must render the investor paragraph');
-  assert.match(hero, /<button[^>]*>Discuss an investment decision/, 'Primary hero CTA opens the introductory call');
+  assert.match(hero, /<button[^>]*>(?:<span[^>]*>)?Discuss an investment decision or a project/, 'Primary hero CTA opens the introductory call and speaks to investors and founders alike');
   assert.equal((hero.match(/href="\/#how-we-deliver"/g) || []).length, 1, 'Hero must link #how-we-deliver exactly once');
   assert.match(hero, /href="\/#how-we-deliver"[^>]*class="[^"]*px-5 sm:px-6[^"]*"[^>]*>(?:<svg[\s\S]*?<\/svg>)?Explore our delivery work<\/a>/, 'Secondary hero button leads to the delivery work');
   assert.ok(landing.slice(hero.length).includes('href="/advisory"'), '/advisory must stay reachable elsewhere on the homepage');

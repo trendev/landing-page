@@ -14,7 +14,8 @@ export const positioning = {
      * `pricing.ts`: the primary opens the same free introductory call, the
      * secondary leads to `#how-we-deliver` instead of `/advisory`.
      */
-    primaryCtaLabel: "Discuss an investment decision",
+    /** Names both audiences: investors and founders or project sponsors. */
+    primaryCtaLabel: "Discuss an investment decision or a project",
     secondaryCtaLabel: "Explore our delivery work",
     /** A plain text link, never a third button competing with the two CTAs. */
     writtenContactLink: "Prefer to start in writing? Tell us what you’re deciding.",

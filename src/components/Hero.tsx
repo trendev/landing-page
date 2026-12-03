@@ -28,8 +28,10 @@ export function Hero({ onOpenConsultation }: HeroProps) {
             onClick={onOpenConsultation}
             className="px-5 sm:px-6 py-2.5 sm:py-3 bg-accent text-accent-foreground rounded-lg hover:opacity-90 transition-opacity inline-flex items-center justify-center gap-2 text-sm sm:text-base"
           >
-            {positioning.hero.primaryCtaLabel}
-            <ArrowRight className="w-4 h-4" />
+            {/* Balanced so a narrow phone wraps it into two even lines,
+                never with "project" orphaned on the second. */}
+            <span className="text-balance">{positioning.hero.primaryCtaLabel}</span>
+            <ArrowRight className="w-4 h-4 shrink-0" />
           </button>
           {/* Distinct intent, distinct button (issue #67): the primary books
               the free introductory call about the fund's decision; this one
