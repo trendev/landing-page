@@ -1,8 +1,7 @@
-import { ArrowRight, Repeat } from "lucide-react";
+import { ArrowRight, Briefcase } from "lucide-react";
 
 import { Link } from "@/app/router";
 import { GENERAL_ENQUIRY_EMAIL } from "@/data/content";
-import { ADVISORY_PATH, PRIMARY_CTA_LABEL, SECONDARY_CTA_LABEL } from "@/data/pricing";
 import { positioning } from "@/data/positioning";
 
 interface HeroProps {
@@ -29,23 +28,25 @@ export function Hero({ onOpenConsultation }: HeroProps) {
             onClick={onOpenConsultation}
             className="px-5 sm:px-6 py-2.5 sm:py-3 bg-accent text-accent-foreground rounded-lg hover:opacity-90 transition-opacity inline-flex items-center justify-center gap-2 text-sm sm:text-base"
           >
-            {PRIMARY_CTA_LABEL}
+            {positioning.hero.primaryCtaLabel}
             <ArrowRight className="w-4 h-4" />
           </button>
-          {/* Distinct intent, distinct button: booking a call and subscribing
-              are different journeys and must not share a CTA. Accent outline
-              reads as invitation without competing with the primary fill. */}
+          {/* Distinct intent, distinct button (issue #67): the primary books
+              the free introductory call about the fund's decision; this one
+              shows the work TRENDev can lead for a portfolio company. The
+              offers stay reachable from the nav, #offers and the closing CTA.
+              Accent outline reads as invitation without competing with the
+              primary fill. */}
           <Link
-            href={ADVISORY_PATH}
+            href="/#how-we-deliver"
             className="px-5 sm:px-6 py-2.5 sm:py-3 rounded-lg border border-accent/50 bg-card/50 text-accent hover:bg-accent/15 transition-colors inline-flex items-center justify-center gap-2 text-sm sm:text-base"
           >
-            <Repeat className="w-4 h-4" />
-            {SECONDARY_CTA_LABEL}
+            <Briefcase className="w-4 h-4" />
+            {positioning.hero.secondaryCtaLabel}
           </Link>
         </div>
-        {/* Deliberately text links, not more buttons: the two CTAs above are
-            the commercial paths. The written contact (issue #65) needs no
-            meeting; the work link leads to the anonymised cases. */}
+        {/* Deliberately a text link, not a third button: the written contact
+            (issue #65) needs no meeting. */}
         <div className="mt-5 sm:mt-6 px-4 flex flex-col items-center gap-3">
           <a
             href={GENERAL_ENQUIRY_EMAIL}
@@ -53,12 +54,6 @@ export function Hero({ onOpenConsultation }: HeroProps) {
           >
             {positioning.hero.writtenContactLink}
           </a>
-          <Link
-            href="/#how-we-deliver"
-            className="text-sm sm:text-base text-muted-foreground hover:text-foreground transition-colors underline underline-offset-4"
-          >
-            {positioning.hero.workLink}
-          </Link>
         </div>
         <p className="mt-6 text-sm text-muted-foreground max-w-2xl mx-auto px-4">
           {positioning.hero.proof}

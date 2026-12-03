@@ -262,12 +262,17 @@ content scripts; deploy.yml runs it before the build. No linter is configured.
   obvious affordance. `/services/*` points back at its parent `/advisory`;
   everything else points at `/`. `BackLink` is `print:hidden`, so it never
   reaches the Terms PDF.
-- **The Hero's commercial CTAs come first.** Two buttons (consultation +
-  advisory plans) carry the hero; the written-contact link (issue #65) and
-  "Explore selected engagements" are subdued text links
-  underneath and must not be promoted to a third button competing with
-  them. It points to the anonymised cases; the engineering-resources modal
-  remains available from `HowWeDeliver`.
+- **The Hero's two CTAs come first** (issue #67). It speaks to an investor
+  preparing a funding decision: the paragraph says TRENDev assesses whether a
+  launch or transformation plan is credible, then that a portfolio company can
+  engage it to build, lead the team or take over a migration. Two buttons
+  carry it, with **hero-scoped labels** in `positioning.hero`:
+  "Discuss an investment decision" (the same free introductory call) and
+  "Explore our delivery work" (`/#how-we-deliver`, the hero's only link
+  there). The written-contact link (issue #65) is a subdued text link
+  underneath and must not be promoted to a third button. The hero no longer
+  links `/advisory`; the nav, `#offers` and the closing `Cta` still do. The
+  engineering-resources modal remains available from `HowWeDeliver`.
 - **Two funnels, two buttons — never merge them.** Booking a consultation and
   subscribing are different intents:
   - "Book a free CTO consultation" / "Schedule Free Consultation"
@@ -276,8 +281,8 @@ content scripts; deploy.yml runs it before the build. No linter is configured.
     it** — that was tried and it made the funnel ambiguous.
   - "See CTO advisory plans" (`SECONDARY_CTA_LABEL` → `ADVISORY_PATH`) is the
     separate, visually distinct CTA for a visitor who already knows what they
-    want. It lives in the Hero, the closing `Cta` section and the nav, and
-    lands on `/advisory`.
+    want. It lives in the closing `Cta` section and the nav (the Hero swapped
+    it for the delivery button in issue #67), and lands on `/advisory`.
 - **A third intent: delivery.** "Discuss a delivery project"
   (`DELIVERY_CTA_LABEL` → `DELIVERY_ENQUIRY_EMAIL`, a prefilled mailto) is for
   tailored implementation work. It is not a tier, has no price and must never

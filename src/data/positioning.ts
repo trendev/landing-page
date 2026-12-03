@@ -6,12 +6,18 @@ export const positioning = {
     eyebrow: "Independent CTO advice · Technology leadership · Product delivery",
     title: "Make technology decisions you can defend.",
     description:
-      "Before you commit to a software investment, a major product change or a delivery plan, understand what the evidence supports. TRENDev helps founders, software teams and investors clarify technical risks, make informed decisions and bring in the right leadership or delivery support.",
+      "Before you fund a product launch or a transformation, TRENDev assesses whether the budget, timetable and team can deliver the plan. When a portfolio company needs support, we can build and launch its application, lead its engineering team or take over a stalled platform migration.",
     proof:
       "Senior CTO and engineering experience, from teams of 10 engineers to organisations of approximately 90 engineers.",
+    /**
+     * Hero-only labels (issue #67). Other surfaces keep the shared labels in
+     * `pricing.ts`: the primary opens the same free introductory call, the
+     * secondary leads to `#how-we-deliver` instead of `/advisory`.
+     */
+    primaryCtaLabel: "Discuss an investment decision",
+    secondaryCtaLabel: "Explore our delivery work",
     /** A plain text link, never a third button competing with the two CTAs. */
     writtenContactLink: "Prefer to start in writing? Tell us what you’re deciding.",
-    workLink: "Explore selected engagements",
   },
   challenges: {
     title: "Clarity before the next commitment.",
