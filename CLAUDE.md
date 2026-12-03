@@ -564,6 +564,13 @@ subpage as a blank duplicate of the home page.
   offer; `check-seo.mjs` asserts it). Keywords only list services the site
   names; Google ignores the tag, so ranking work belongs in titles,
   descriptions and page copy.
+- **Search engine verification** (Bing #57, Google #56): the record, the
+  dated production evidence and the runbook are in
+  `docs/search-engine-onboarding.md`. A verification artifact (a
+  `public/BingSiteAuth.xml`, a verification meta tag in `index.html`) must
+  never be removed or regenerated: dropping it unverifies the site. Don't
+  block a `noindex` page in `robots.txt` either; Bing has to fetch it to see
+  the directive.
 
 ## Gotchas
 
