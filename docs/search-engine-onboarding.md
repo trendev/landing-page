@@ -252,8 +252,8 @@ an account, so the earlier ones carried over: the sitemap row kept its
 Success status (resubmitted from the Workspace account), and the daily
 indexing quota, counted per property, ran out after about ten requests. Four
 priority URLs were re-requested from the Workspace account; `/advisory` was
-already indexed by then, and `/services/fractional-cto` stays queued from its
-first request.
+already indexed by then. `/services/fractional-cto` stayed queued from its
+first request and was re-requested from the Workspace account on 2026-12-04.
 
 Bing was verified on its own (XML file) before this property existed, so its
 "Import from Google Search Console" option was not used and is not needed.
@@ -335,9 +335,11 @@ Monitoring owner (role): TRENDev company director (owner of the business), signe
 Reminders:
 
 - 2026-12-04: re-request indexing of `/services/fractional-cto` (the daily
-  quota was used up on 2026-12-03), from a local Claude Code session with
-  Chrome, only if the page is still not indexed. Calendar reminder on the
-  owner's TRENDev calendar.
+  quota was used up on 2026-12-03). *Done 2026-12-04* from the TRENDev
+  Workspace account: the page was still "URL is unknown to Google", the live
+  test passed (can be indexed, Breadcrumbs valid) and indexing was requested.
+  An earlier attempt the same afternoon still hit "Quota Exceeded", so the
+  quota does not reset at a fixed hour: retry later rather than in a loop.
 - 2026-12-10 and 2026-12-31, 09:00 Paris time: one-off Claude Code scheduled
   tasks re-run the production checks and the DNS check, then post the results
   and the Search Console checklist as a comment on #56. They cannot sign in
