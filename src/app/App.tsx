@@ -7,6 +7,7 @@ import { Header } from "@/components/Header";
 import { WeaveBackground } from "@/components/WeaveBackground";
 import { CALENDLY_URL } from "@/data/content";
 import { readConsent, setConsent } from "@/lib/analytics";
+import { trackConsultationOpen } from "@/lib/journey";
 import { AdvisoryPage } from "@/pages/AdvisoryPage";
 import { FaqPage } from "@/pages/FaqPage";
 import { LandingPage } from "@/pages/LandingPage";
@@ -62,7 +63,10 @@ export default function App() {
     if (readConsent() === null) setShowConsentBanner(true);
   }, []);
 
-  const openConsultation = () => window.location.assign(CALENDLY_URL);
+  const openConsultation = () => {
+    trackConsultationOpen();
+    window.location.assign(CALENDLY_URL);
+  };
 
   return (
     // Root stays transparent so the fixed, -z-10 WeaveBackground canvas shows

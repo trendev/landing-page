@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
 
 import { Cta } from "@/components/Cta";
 import { Expertise } from "@/components/Expertise";
@@ -13,6 +13,7 @@ import { WhyChoose } from "@/components/WhyChoose";
 import { DetailModal } from "@/components/modals/DetailModal";
 import { useBodyScrollLock } from "@/hooks/useBodyScrollLock";
 import { useDocumentMeta } from "@/hooks/useDocumentMeta";
+import { observeSectionViews } from "@/lib/journey";
 import type { ServiceItem } from "@/types";
 
 interface LandingPageProps {
@@ -25,6 +26,8 @@ export function LandingPage({ onOpenConsultation }: LandingPageProps) {
   // Restores the index.html defaults (title/description/canonical).
   useDocumentMeta();
   useBodyScrollLock(Boolean(selectedItem));
+  // section_view events: how far down the page visitors get (consent-gated).
+  useEffect(() => observeSectionViews(), []);
 
   return (
     <>

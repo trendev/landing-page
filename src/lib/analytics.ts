@@ -80,15 +80,35 @@ function applyConsent(choice: ConsentChoice): void {
   else clearAnalyticsCookies();
 }
 
+/** Dispatched on window when the visitor accepts analytics in the banner. */
+export const CONSENT_GRANTED_EVENT = "trendev:analytics-consent-granted";
+
 /** Records a decision from the consent banner and acts on it immediately. */
 export function setConsent(choice: ConsentChoice): void {
   persist(choice);
   applyConsent(choice);
+  if (choice === "granted") {
+    window.dispatchEvent(new Event(CONSENT_GRANTED_EVENT));
+  }
 }
 
 /** Restores a previously granted consent on boot. Called once from main.tsx. */
 export function initAnalytics(): void {
   if (readConsent() === "granted") applyConsent("granted");
+}
+
+/**
+ * Custom GA4 event (journey tracking, see src/lib/journey.ts), dropped unless
+ * the visitor accepted analytics cookies: the same gate as page views, so
+ * refusing still means no request to Google at all.
+ */
+export function trackEvent(
+  name: string,
+  params: Record<string, string | number>,
+): boolean {
+  if (readConsent() !== "granted") return false;
+  window.gtag?.("event", name, params);
+  return true;
 }
 
 /** SPA pageview, dropped unless the visitor accepted analytics cookies. */
