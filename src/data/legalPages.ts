@@ -70,7 +70,7 @@ export const privacySections: ContentSection[] = [
     id: "data-collected",
     heading: "Data we process and why",
     bullets: [
-      "Audience measurement: Google Analytics 4 (property G-G6NP1YWXS0) processes device and usage data (pages viewed, approximate location, browser and device identifiers, cookies) to measure how the site is used.",
+      "Audience measurement: Google Analytics 4 (property G-G6NP1YWXS0) processes device and usage data (pages viewed, page sections reached, the offer, booking, checkout and email links clicked, approximate location, browser and device identifiers, cookies) to measure how the site is used. None of it is collected without your consent.",
       "Consultation booking: when you book a consultation via Calendly, Calendly collects the identification and scheduling details you submit (name, email, chosen slot, context you provide).",
       "Email contact: when you write to contact@trendev.fr, we process your name, email address and the content of your message to respond to you.",
       "Subscriptions and billing: when you subscribe to a CTO Advisor or CTO Advisor+ plan, checkout and payment are handled by Stripe Payments Europe, Ltd. as payment processor. Stripe processes your business name and billing address, your VAT or tax identification number where you provide one, your email address, your payment details, and the record of your purchase, including the Terms of Service version you accepted and the timestamp of acceptance. TRENDev receives and keeps that purchase and billing record for contractual, accounting and tax purposes. TRENDev never receives your full card details.",

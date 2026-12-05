@@ -155,7 +155,27 @@ try {
   for (const path of ['src/data/positioning.ts', 'src/data/content.ts', 'src/data/faq.ts', 'src/data/pricing.ts', 'src/data/siteMeta.ts', 'src/data/welcome.ts']) {
     assert.ok(!/\bMVPs?\b|minimum viable/i.test(readFileSync(path, 'utf8')), `No MVP wording in ${path}`);
   }
-  console.log('Positioning smoke checks passed: hero, audiences, anchors, four offers, advisory, delivery, written contact, booking and capture selector.');
+  // Journey analytics (docs/analytics.md): every CTA the landing page renders
+  // must map to its GA event, and the section ids GA reports on must exist.
+  const { classifyLink } = await server.ssrLoadModule('/src/lib/journey.ts');
+  const { STRIPE_PAYMENT_LINKS } = await server.ssrLoadModule('/src/data/stripe.ts');
+  const ev = href => classifyLink(href);
+  assert.deepEqual(ev(CALENDLY_URL), { name: 'book_call', params: { call_type: 'intro' } });
+  assert.deepEqual(ev(ADVISORY_BOOKING_URL), { name: 'book_call', params: { call_type: 'advisory_session' } });
+  assert.deepEqual(ev(GENERAL_ENQUIRY_EMAIL), { name: 'contact_email', params: { contact_kind: 'general' } });
+  assert.deepEqual(ev(DELIVERY_ENQUIRY_EMAIL), { name: 'contact_email', params: { contact_kind: 'delivery' } });
+  assert.deepEqual(ev(STRIPE_PAYMENT_LINKS['cto-decision-review']), { name: 'begin_checkout', params: { offer_id: 'cto-decision-review' } });
+  assert.deepEqual(ev('/services/fractional-cto'), { name: 'select_offer', params: { offer_id: 'fractional-cto' } });
+  assert.deepEqual(ev('/advisory'), { name: 'compare_offers', params: {} });
+  assert.equal(ev('/#how-we-deliver'), null);
+  assert.equal(ev(MEDIUM_URL), null);
+  for (const href of landing.match(/href="\/services\/[^"]+"/g) || []) {
+    assert.equal(ev(href.slice(6, -1))?.name, 'select_offer', `Untracked offer link ${href}`);
+  }
+  for (const id of ['hero', 'why-choose', 'offers', 'how-we-deliver', 'how-we-work', 'expertise', 'services', 'technologies', 'faq', 'contact']) {
+    assert.ok(landing.includes(`id="${id}"`), `Missing section id GA reports on: ${id}`);
+  }
+  console.log('Positioning smoke checks passed: hero, audiences, anchors, four offers, advisory, delivery, written contact, booking, capture selector and journey analytics.');
 } finally {
   await server.close();
 }
