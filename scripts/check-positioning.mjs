@@ -175,6 +175,18 @@ try {
   for (const id of ['hero', 'why-choose', 'offers', 'how-we-deliver', 'how-we-work', 'expertise', 'services', 'technologies', 'faq', 'contact']) {
     assert.ok(landing.includes(`id="${id}"`), `Missing section id GA reports on: ${id}`);
   }
+  // select_content: every other click gets a readable type and id.
+  const { describeContent } = await server.ssrLoadModule('/src/lib/journey.ts');
+  assert.deepEqual(describeContent('/#how-we-deliver', 'x'), { content_type: 'anchor_link', content_id: '#how-we-deliver' });
+  assert.deepEqual(describeContent('/faq', 'x'), { content_type: 'internal_link', content_id: '/faq' });
+  assert.deepEqual(describeContent('https://aurion.network/', 'x'), { content_type: 'external_link', content_id: 'aurion.network' });
+  assert.deepEqual(describeContent(null, 'Cookie settings'), { content_type: 'button', content_id: 'Cookie settings' });
+  const { expertise, services } = await server.ssrLoadModule('/src/data/content.ts');
+  assert.equal((landing.match(/data-track-type="card"/g) || []).length, expertise.length + services.length, 'Every expertise and service card carries a tracking id');
+  assert.ok(landing.includes('data-track-type="faq"'), 'FAQ questions carry their permanent id');
+  for (const p of projects.filter(project => !project.hidden)) {
+    assert.ok(landing.includes(`data-track-id="${p.name}"`), `Project link ${p.name} carries a tracking id`);
+  }
   console.log('Positioning smoke checks passed: hero, audiences, anchors, four offers, advisory, delivery, written contact, booking, capture selector and journey analytics.');
 } finally {
   await server.close();

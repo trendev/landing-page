@@ -212,9 +212,12 @@ content scripts; deploy.yml runs it before the build. No linter is configured.
 - `src/lib/analytics.ts` — consent-gated Google Analytics loading. See
   **Cookie consent** below before touching anything analytics-related.
   `src/lib/journey.ts` adds the visitor-journey events (`section_view`,
-  `select_offer`, `compare_offers`, `begin_checkout`, `book_call`,
-  `contact_email`), all through the same consent gate: one delegated click
-  listener classifies links by `href`, so components carry no tracking code.
+  `section_time`, `select_offer`, `compare_offers`, `begin_checkout`,
+  `book_call`, `contact_email`, and `select_content` for every other click),
+  all through the same consent gate, and only on `trendev.fr` (local builds
+  and previews send nothing): one delegated click listener classifies links
+  by `href`, so components carry no tracking code beyond `data-track-type` /
+  `data-track-id` on cards, FAQ questions and project links.
   Event and parameter names are mirrored in GA (custom dimensions, key
   events): rename both together. GA property settings and how to read the
   journey: `docs/analytics.md`.

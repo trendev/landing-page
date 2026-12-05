@@ -66,6 +66,8 @@ export function HowWeDeliver() {
                   </ul>
                   <a
                     href={project.url}
+                    data-track-type="project"
+                    data-track-id={project.name}
                     target="_blank"
                     rel="noopener noreferrer"
                     className="mt-auto mb-6 md:mb-0 inline-flex items-center gap-2 text-sm text-accent hover:underline underline-offset-4 self-start"
