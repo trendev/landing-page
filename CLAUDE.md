@@ -611,9 +611,12 @@ subpage as a blank duplicate of the home page.
   dated production evidence and the runbook are in
   `docs/search-engine-onboarding.md`. A verification artifact (a
   `public/BingSiteAuth.xml`, a verification meta tag in `index.html`) must
-  never be removed or regenerated: dropping it unverifies the site. Don't
-  block a `noindex` page in `robots.txt` either; Bing has to fetch it to see
-  the directive.
+  never be removed or regenerated: dropping it unverifies the site. Google
+  verifies the `sc-domain:trendev.fr` Domain property through a
+  `google-site-verification` TXT record at the apex of the OVH zone, beside
+  SPF: nothing in the repo, so keep that record when editing DNS. Don't
+  block a `noindex` page in `robots.txt` either; crawlers have to fetch it to
+  see the directive.
 
 ## Gotchas
 
