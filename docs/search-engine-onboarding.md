@@ -16,11 +16,11 @@ personal account names or email addresses.
 | Shared production checks | Done 2026-12-03, all pass (below) | Repo |
 | Bing account / existing site lookup | Done 2026-12-03: account had no site, nothing to deduplicate | Owner |
 | Site verification | Done 2026-12-03 (XML file, deployed in `51ac594`) | Repo + owner |
-| Sitemap submission | Submitted 2026-12-03, processing | Owner |
+| Sitemap submission | Done: Success, read 2026-12-03, 11 URLs discovered (checked 2026-12-05) | Owner |
 | URL submission | Done 2026-12-03: 6 priority URLs | Owner |
-| URL Inspection, Site Scan | Pending first Bing crawl | Owner |
+| URL Inspection | Done 2026-12-05: `/` indexed successfully (Monitoring table) | Owner |
 | Baseline | Done 2026-12-03 (Monitoring table) | Monitoring owner |
-| 7-day and 28-day follow-ups | Due 2026-12-10 (scheduled reminder), 2026-12-31 | Monitoring owner |
+| Closing check | Done 2026-12-05; scheduled follow-ups cancelled, setup closed (Monitoring table) | Owner |
 | IndexNow | Decided: not now (see end) | n/a |
 
 No search-engine verification existed anywhere on 2026-12-03: no
@@ -149,8 +149,8 @@ Record once done:
    above. A different count means the deployed sitemap changed: reconcile
    against `src/app/staticRoutes.ts` rather than resubmitting.
    *2026-12-03:* submitted; status "Processing", 0 errors, 0 warnings, URLs
-   discovered not yet reported. Last read and count: pending the first Bing
-   read, to record at the 7-day follow-up.
+   discovered not yet reported. *2026-12-05:* Success, last read 2026-12-03,
+   11 URLs discovered, 0 errors, 0 warnings.
 2. **URL Inspection**, including the Live URL view, on every "yes" route in the
    table plus `/terms/2026-11-10` and `/welcome` (to confirm Bing sees the
    canonical and the `noindex`). Record fetch result, indexing details and
@@ -195,13 +195,12 @@ Record once done:
 | Check | Due | Result |
 | --- | --- | --- |
 | Baseline | 2026-12-03 | Site added and verified the same day. Sitemap Processing, URLs discovered not yet reported. Impressions, clicks, discovered and indexed URLs, crawl errors: not yet available (first Bing crawl pending) |
-| 7-day follow-up | 2026-12-10 | _to fill_ (reminder: scheduled task, see below) |
-| 28-day follow-up | 2026-12-31 | _to fill_ |
+| Closing check | 2026-12-05 | Sitemap Success, 11 URLs discovered. URL Inspection: `/` "Indexed successfully", 2 markup types found, 1 notice "Alt attribute for images is missing" (expected: the four offer icons carry `alt=""` on purpose, being decorative beside the offer name; not a defect). Site Explorer: no indexed-URL data yet. Search Performance: "check back in 48 hours". Bing's welcome email (2026-12-03) carried only generic template text, nothing specific to trendev.fr |
+| 7-day and 28-day follow-ups | 2026-12-10, 2026-12-31 | Cancelled 2026-12-05 by owner decision: verification, sitemap and indexing are confirmed working, and the remaining indexing is Bing processing, not configuration. The scheduled reminder was disabled |
 
-Monitoring owner (role): TRENDev company director (owner of the business), signed in with the TRENDev Workspace account. Reminder: a one-off
-Claude Code scheduled task re-runs the production checks on 2026-12-10 at
-09:00 Paris time and posts them, with the dashboard checklist, as a comment on
-#57. Dashboard:
+Monitoring owner (role): TRENDev company director (owner of the business), signed in with the TRENDev Workspace account. From here on, monitoring is
+ad hoc: open the dashboard when a page is added or changed, and follow the
+runbook above. Dashboard:
 https://www.bing.com/webmasters (site `https://trendev.fr/`).
 
 ## Google Search Console (issue #56)
@@ -217,8 +216,8 @@ https://www.bing.com/webmasters (site `https://trendev.fr/`).
 | URL Inspection live tests | Done 2026-12-03 (table below) | Owner |
 | Indexing requests | Done 2026-12-03: 6 priority URLs (see the history note) | Owner |
 | Manual actions, security issues | None detected, 2026-12-03 | Owner |
-| Page indexing, Performance, structured-data reports | "Processing data" on 2026-12-03; first read at the 7-day follow-up | Monitoring owner |
-| 7-day and 28-day follow-ups | Due 2026-12-10, 2026-12-31 | Monitoring owner |
+| Page indexing, Performance, structured-data reports | Performance live 2026-12-05; Page indexing still "Processing data" (Monitoring table) | Monitoring owner |
+| Closing check | Done 2026-12-05; scheduled follow-ups cancelled, setup closed (Monitoring table) | Owner |
 
 ### Property record
 
@@ -327,8 +326,8 @@ Observations:
 | Check | Due | Result |
 | --- | --- | --- |
 | Baseline | 2026-12-03 | Property verified the same day. Indexed: `/` and `/advisory` (URL Inspection). Sitemap: 11 discovered. Page indexing report, clicks, impressions, CTR, average position, pages and queries: not yet available ("processing data") |
-| 7-day follow-up | 2026-12-10 | _to fill_ (reminder: scheduled task, see below): outcome of the 6 indexing requests, Page indexing counts, sitemap last read, the home page's sitemap discovery error, first Performance data |
-| 28-day follow-up | 2026-12-31 | _to fill_ |
+| Closing check | 2026-12-05 | Google emailed the owner on 2026-12-05 that it started collecting Search impressions for trendev.fr on 2026-12-03. Performance (2026-12-02 to 2026-12-03): 2 clicks, 10 impressions, CTR 20%, average position 2.9; top query "trendev" (1 click, 4 impressions); pages `/` (2 clicks, 10 impressions), `/privacy` (3 impressions), `/advisory/` reached through a Medium campaign link (2 impressions), and `gms.trendev.fr` (1 impression, a subdomain the Domain property also covers). Indexed: `/` and `/advisory`. Not yet indexed, pending Google processing: `/services/cto-decision-review`, `/services/cto-advisor-plus` and `/services/fractional-cto` ("Discovered, currently not indexed", from the sitemap), `/services/cto-advisor` ("URL is unknown to Google" despite the sitemap). Page indexing report: still "processing data" |
+| 7-day and 28-day follow-ups | 2026-12-10, 2026-12-31 | Cancelled 2026-12-05 by owner decision: verification, sitemap, Performance and first indexing are confirmed, and the remaining service pages are Google processing, not configuration (issue #56 states that full indexing is not a prerequisite for closing). Both scheduled reminders were disabled |
 
 Monitoring owner (role): TRENDev company director (owner of the business), signed in with the TRENDev Workspace account.
 
@@ -340,11 +339,11 @@ Reminders:
   test passed (can be indexed, Breadcrumbs valid) and indexing was requested.
   An earlier attempt the same afternoon still hit "Quota Exceeded", so the
   quota does not reset at a fixed hour: retry later rather than in a loop.
-- 2026-12-10 and 2026-12-31, 09:00 Paris time: one-off Claude Code scheduled
-  tasks re-run the production checks and the DNS check, then post the results
-  and the Search Console checklist as a comment on #56. They cannot sign in
-  to Search Console: the dashboard numbers are still read by the owner, or by
-  a local Claude Code session with Chrome on request.
+- 2026-12-10 and 2026-12-31: the scheduled follow-ups were cancelled on
+  2026-12-05 (see the table). From here on, monitoring is ad hoc: when a page
+  is added or changed, or to see whether the four service pages are indexed,
+  open URL Inspection from the TRENDev Workspace account and follow the
+  runbook above.
 
 Dashboard:
 https://search.google.com/search-console?resource_id=sc-domain%3Atrendev.fr
