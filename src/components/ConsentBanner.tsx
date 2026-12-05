@@ -28,6 +28,7 @@ export function ConsentBanner({
     <div
       role="dialog"
       aria-label="Cookie preferences"
+      data-track="off"
       className="fixed inset-x-0 bottom-0 z-40 p-3 sm:p-4 print:hidden"
     >
       <div className="glass backdrop-blur-md rounded-xl max-w-3xl mx-auto px-4 py-3 sm:px-5 sm:py-4 flex flex-col sm:flex-row sm:items-center gap-3 sm:gap-4">

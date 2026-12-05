@@ -17,6 +17,16 @@
 
 const GA_MEASUREMENT_ID = "G-G6NP1YWXS0";
 const STORAGE_KEY = "trendev.analytics-consent";
+/**
+ * Only production reports to GA. Local builds and Vercel previews keep the
+ * banner and the consent logic, but never load gtag.js nor send an event:
+ * test sessions and reviewers would otherwise land in the production data.
+ */
+const ANALYTICS_HOST = "trendev.fr";
+
+function onProductionHost(): boolean {
+  return window.location.hostname === ANALYTICS_HOST;
+}
 
 export type ConsentChoice = "granted" | "denied";
 
@@ -43,7 +53,7 @@ function persist(choice: ConsentChoice | null): void {
 }
 
 function loadLibrary(): void {
-  if (libraryRequested) return;
+  if (libraryRequested || !onProductionHost()) return;
   libraryRequested = true;
 
   const script = document.createElement("script");
@@ -106,14 +116,14 @@ export function trackEvent(
   name: string,
   params: Record<string, string | number>,
 ): boolean {
-  if (readConsent() !== "granted") return false;
+  if (readConsent() !== "granted" || !onProductionHost()) return false;
   window.gtag?.("event", name, params);
   return true;
 }
 
 /** SPA pageview, dropped unless the visitor accepted analytics cookies. */
 export function trackPageView(path: string, title: string): void {
-  if (readConsent() !== "granted") return;
+  if (readConsent() !== "granted" || !onProductionHost()) return;
   window.gtag?.("event", "page_view", {
     page_path: path,
     page_location: window.location.href,

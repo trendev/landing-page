@@ -62,6 +62,8 @@ export function FaqItem({
           id={questionId}
           aria-expanded={expanded}
           aria-controls={panelId}
+          data-track-type="faq"
+          data-track-id={entry.id}
           onClick={() => onToggle(entry.id)}
           className="w-full text-left flex items-start gap-4 p-5 sm:p-6 cursor-pointer group"
         >

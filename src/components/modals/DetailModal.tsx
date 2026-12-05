@@ -27,6 +27,7 @@ export function DetailModal({ item, onClose, onGetStarted }: DetailModalProps) {
         </div>
         <button
           onClick={onClose}
+          aria-label="Close"
           className="p-2 hover:bg-secondary rounded-lg transition-colors shrink-0"
         >
           <X className="w-5 h-5" />
