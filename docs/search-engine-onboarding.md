@@ -196,6 +196,7 @@ Record once done:
 | --- | --- | --- |
 | Baseline | 2026-12-03 | Site added and verified the same day. Sitemap Processing, URLs discovered not yet reported. Impressions, clicks, discovered and indexed URLs, crawl errors: not yet available (first Bing crawl pending) |
 | Closing check | 2026-12-05 | Sitemap Success, 11 URLs discovered. URL Inspection: `/` "Indexed successfully", 2 markup types found, 1 notice "Alt attribute for images is missing" (expected: the four offer icons carry `alt=""` on purpose, being decorative beside the offer name; not a defect). Site Explorer: no indexed-URL data yet. Search Performance: "check back in 48 hours". Bing's welcome email (2026-12-03) carried only generic template text, nothing specific to trendev.fr |
+| Indexing alert | 2026-12-07 | Google emailed the owner (2026-12-07) about two new reasons in Page indexing (last update 2026-12-04; 5 indexed, 5 not indexed). "Page with redirect", 3 URLs: `https://www.trendev.fr/`, `http://trendev.fr/`, `http://www.trendev.fr/`, each a single 301 to `https://trendev.fr/` (200). "Not found (404)", 1 URL: `https://www.trendev.fr/VCs-by-Industry-Deep-Tech-VCs-1261ee3b16d781a0aa14ebe3812bd98a?pvs=21`, last crawled 2026-07-13, referred by `https://www.trendev.fr/f6b057bd93a2454a82f13212901c6f05?pvs=21`, itself the one "Crawled, currently not indexed" URL (last crawled 2025-11-13). Both are pages of the former Notion site; nothing in the current site or repo links to them, and they return 404 with `noindex`. All three reasons are expected, none is a defect: no code change, no validation requested (runbook updated) |
 | 7-day and 28-day follow-ups | 2026-12-10, 2026-12-31 | Cancelled 2026-12-05 by owner decision: verification, sitemap and indexing are confirmed working, and the remaining indexing is Bing processing, not configuration. The scheduled reminder was disabled |
 
 Monitoring owner (role): TRENDev company director (owner of the business), signed in with the TRENDev Workspace account. From here on, monitoring is
@@ -315,7 +316,17 @@ Observations:
   `/welcome` and `/welcome/decision-review` as "Excluded by 'noindex' tag",
   `/terms/2026-11-10` as "Alternate page with proper canonical tag", unknown
   paths as "Not found (404)", and pages sitting in "Discovered" or "Crawled,
-  currently not indexed" while Google processes them. Defects to reproduce
+  currently not indexed" while Google processes them. Also expected, because
+  the Domain property reports every protocol and host: `http://trendev.fr/`,
+  `http://www.trendev.fr/` and `https://www.trendev.fr/` as "Page with
+  redirect" (each 301s to the HTTPS apex, which is the indexed canonical), and
+  legacy URLs from the Notion site that used to answer on `www.trendev.fr`
+  (a 32-hex page id at the end of the path, often `?pvs=21`) as "Not found
+  (404)" or "Crawled, currently not indexed". That content no longer exists,
+  so a 404 is the right answer: GitHub Pages cannot send a 301 or a 410, and a
+  script redirect in `404.html` would still return 404. Do not click
+  "Validate fix" on these rows; validation re-crawls the URLs and fails, since
+  nothing about them is meant to change. Google drops them on its own. Defects to reproduce
   with `curl -sI` and the HTML head, as in the Bing runbook: a sitemap URL that
   is "Blocked by robots.txt", "Soft 404", "Excluded by 'noindex' tag", or
   "Duplicate, Google chose different canonical than user".
