@@ -78,21 +78,62 @@ the same day, or the reports silently split.
   (last 7 days, last 28 days, custom). Explorations are limited by the event
   data retention above, and the data deleted under the former 2-month
   setting does not come back.
-- **How far people get:** a funnel exploration (Explore, Funnel exploration),
-  to build once the journey events have reached GA: page view on `/`, then
-  `section_view` for `offers`, then `select_offer` or `compare_offers`, then
-  `begin_checkout` or `book_call`. A path exploration starting from
-  `section_view` shows the order in which sections are reached.
+- **How far people get:** the funnel exploration "Landing journey" (below).
+  A path exploration starting from `section_view` would show the order in
+  which sections are reached; not built yet, because a handful of visits
+  does not draw a readable path.
 - **Which offer:** Reports, Engagement, Events, `select_offer` or
   `begin_checkout`, broken down by `offer_id`.
 - **Which CTA works:** the same events broken down by `cta_location`.
-- **Which blocks are read:** Explore, free form: rows Section, values Event
-  count (filtered on `section_view`) and Time in section (filtered on
-  `section_time`).
-- **What people open in each block:** `select_content` broken down by
-  Clicked content type, Clicked content and CTA location (for example the
-  Expertise cards, or which FAQ questions are opened).
+- **Which blocks are read:** the free-form exploration "Blocks read"
+  (below).
+- **What people open in each block:** the free-form exploration "What
+  people open" (below), for example the Expertise cards, or which FAQ
+  questions are opened.
 - **Outcomes:** Reports, Engagement, Key events.
 
 Results take 24 to 48 hours to appear in standard reports; Realtime and
 DebugView show events within seconds.
+
+### Saved explorations (issue #76, built 2026-12-07)
+
+All three are in Explore, owned by the TRENDev Workspace account and shared
+read-only with every user of the property. Their date range is the
+exploration default, "Last 28 days"; change it in the Variables panel.
+Visitors who refuse cookies are never measured, so read ratios, not volumes.
+
+| Exploration | Technique | Definition |
+| --- | --- | --- |
+| Landing journey | Funnel, open funnel, breakdown Device category | 1 "Landing page view": `page_view` where `page_location` matches `^https://trendev\.fr/([?#].*)?$` (the home page, with or without a query or hash). 2 "Offers seen": `section_view` where Section = `offers`. 3 "Offer interest": `select_offer` or `compare_offers`. 4 "Conversion intent": `begin_checkout` or `book_call`. Each step "is indirectly followed by" the next, no time limit |
+| Blocks read | Free form | Rows Section, columns Event name, values Event count and Time in section, filter Event name matches `^section_(view\|time)$`. Under `section_view`, Event count is the reach of each block; under `section_time`, Event count is the number of timed reads and Time in section their total in seconds |
+| What people open | Free form, nested rows | Rows Clicked content type, Clicked content, CTA location; value Event count; filter Event name exactly matches `select_content` |
+
+Reading notes:
+
+- **Average time in a block** is Time in section divided by the
+  `section_time` Event count on the same row: GA keeps a custom metric as a
+  sum only, so there is no average column to add.
+- **Rows cannot follow the page order** in a free-form table (GA sorts by a
+  column, here Section alphabetically). The page order is `hero`,
+  `why-choose`, `offers`, `how-we-deliver`, `how-we-work`, `expertise`,
+  `services`, `technologies`, `faq`, `contact`.
+- The funnel's step 1 filters on `page_location` rather than the
+  `page_path` the site also sends, because `page_path` is not a registered
+  custom dimension and is not worth one for this.
+- The "Funnel" exploration dated 2026-12-05 is GA's untouched template
+  (first visit, session start, page view, purchase), not one of these.
+
+First numbers, last 28 days to 2026-12-06 (events since #74 and #75 shipped
+on 2026-12-05):
+
+- **Landing journey:** 7 users viewed `/`, 2 of them (28.6%) reached the
+  offers (desktop 1 of 4, mobile 1 of 3), none went further.
+- **Blocks read:** 13 `section_view`. `hero`, `why-choose` and `offers` were
+  reached twice each, every other block once. 6 `section_time`: `hero` 2
+  reads for 9 s in total, `why-choose` 1 read of 14 s, `offers` 1 read of
+  8 s; `expertise` and `faq` 1 read each recorded with 0 s, which the 2 s
+  minimum in `journey.ts` should rule out. Recheck once there is more data;
+  if new reads still show 0 s, look at how `engaged_seconds` reaches GA.
+- **What people open:** no `select_content` yet, and no `select_offer`,
+  `compare_offers` or `book_call` either (Admin, Events, Recent events,
+  2026-12-07); one `begin_checkout` was received.
